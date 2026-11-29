@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 0 |
+| Pending | 1 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 11 |
@@ -17,6 +17,7 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
+| TSK-012 | Fix: tsconfig-node Quick Start fails on TypeScript 6: Node globals and node: modules unresolved | P3 |  | 2026-11-29 |
 
 ## Recently Completed
 
