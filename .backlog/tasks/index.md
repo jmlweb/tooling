@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 1 |
+| Pending | 2 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 11 |
@@ -18,6 +18,7 @@ _No active tasks._
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
 | TSK-012 | Fix: tsconfig-node Quick Start fails on TypeScript 6: Node globals and node: modules unresolved | P3 |  | 2026-11-29 |
+| TSK-013 | Fix: vitest-config docs recommend 'vitest typecheck', which runs no type check and exits 1 | P4 |  | 2026-12-01 |
 
 ## Recently Completed
 
