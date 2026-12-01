@@ -16,14 +16,14 @@ sidebar:
 ## ✨ Features
 
 - 🔒 **Strict Mode**: inherits every strict flag from the base config
-- 🟢 **Node.js Focused**: `lib: ["ES2022"]`, no DOM types
+- 🟢 **Node.js Focused**: `lib: ["ES2022"]`, no DOM types, Node.js types from `@types/node`
 - 🚀 **NodeNext Modules**: Node.js ESM/CJS resolution, inherited from base
 - 🎯 **Flexible**: no file patterns imposed
 
 ## 📦 Installation
 
 ```bash
-npm install --save-dev @jmlweb/tsconfig-node @jmlweb/tsconfig-base typescript
+npm install --save-dev @jmlweb/tsconfig-node @jmlweb/tsconfig-base typescript @types/node
 ```
 
 ## 🚀 Quick Start
@@ -73,9 +73,12 @@ npm install --save-dev @jmlweb/tsconfig-node @jmlweb/tsconfig-base typescript
 
 Extends [`@jmlweb/tsconfig-base`](../../typescript/base/) and adds:
 
-| Option | Value        | Description                    |
-| ------ | ------------ | ------------------------------ |
-| `lib`  | `["ES2022"]` | ES2022 APIs only, no DOM types |
+| Option  | Value        | Description                                                            |
+| ------- | ------------ | ---------------------------------------------------------------------- |
+| `lib`   | `["ES2022"]` | ES2022 APIs only, no DOM types                                         |
+| `types` | `["node"]`   | Loads `@types/node` (`node:` modules, `process`, `console`, `Buffer`…) |
+
+TypeScript 6 defaults `types` to `[]`, so `@types/node` is ignored unless a config lists it. This preset lists it, which means `@types/node` must be installed: without it `tsc` fails with TS2688 (`Cannot find type definition file for 'node'`).
 
 All other options (`strict`, `target: ES2022`, `module`/`moduleResolution: NodeNext`, `verbatimModuleSyntax`, …) come from the base config. With `NodeNext`, relative imports need `.js` extensions.
 
@@ -94,10 +97,12 @@ Browser or React code: use [`@jmlweb/tsconfig-react`](../../typescript/react/). 
   "extends": "@jmlweb/tsconfig-node",
   "compilerOptions": {
     "lib": ["ES2023"],
-    "types": ["node"]
+    "types": ["node", "vitest/globals"]
   }
 }
 ```
+
+`types` replaces the preset value instead of merging with it: keep `"node"` in the list when you add other type packages.
 
 ## 📝 Usage with Scripts
 
@@ -123,6 +128,8 @@ npm run typecheck
 
 - `@jmlweb/tsconfig-base` (^2.0.0)
 - `typescript` (&gt;=5.0.0)
+
+Install `@types/node` as a dev dependency too: the preset sets `types: ["node"]`.
 
 ## 🔗 Related Packages
 
