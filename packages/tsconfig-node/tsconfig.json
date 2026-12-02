@@ -3,6 +3,7 @@
   "display": "@jmlweb/tsconfig-node",
   "extends": "@jmlweb/tsconfig-base",
   "compilerOptions": {
-    "lib": ["ES2022"]
+    "lib": ["ES2022"],
+    "types": ["node"]
   }
 }

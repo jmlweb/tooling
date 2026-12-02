@@ -104,6 +104,10 @@ async function testTSConfigPackage(pkg, allPackages) {
       testPathAliasResolvesFromProjectRoot(pkg);
     }
 
+    if (pkg.name === '@jmlweb/tsconfig-node') {
+      testNodeCodeTypechecksWithQuickStart(pkg);
+    }
+
     log.success(`✅ All tests passed for ${pkg.name}\n`);
   } catch (error) {
     log.error(`❌ Tests failed for ${pkg.name}: ${error.message}`);
@@ -145,4 +149,46 @@ function testPathAliasResolvesFromProjectRoot(pkg) {
     });
   }
   log.success('@/* alias resolves against the consumer project root');
+}
+
+// TypeScript 6 defaults `types` to [], so @types/node is ignored unless the
+// preset lists it. The consumer config below is the README Quick Start.
+function testNodeCodeTypechecksWithQuickStart(pkg) {
+  log.info('Test 6: Type-checking Node.js code with TypeScript 6...');
+  installDependencies({
+    typescript: '^6.0.3',
+    '@types/node': '^26.6.11',
+  });
+
+  const quickStartTSConfig = {
+    extends: pkg.name,
+    compilerOptions: {
+      outDir: './dist',
+      rootDir: './src',
+    },
+    include: ['src/**/*'],
+    exclude: ['node_modules', 'dist'],
+  };
+
+  createTestFile('tsconfig.json', JSON.stringify(quickStartTSConfig, null, 2));
+  createTestFile(
+    'src/index.ts',
+    [
+      "import { readFile } from 'node:fs/promises';",
+      '',
+      "const manifest = await readFile(`${process.cwd()}/package.json`, 'utf8');",
+      'console.log(manifest.length);',
+      '',
+    ].join('\n'),
+  );
+
+  try {
+    execInTestProject('npx tsc -p tsconfig.json', { stdio: 'pipe' });
+  } catch (error) {
+    const output = `${error.stdout ?? ''}${error.stderr ?? ''}`.trim();
+    throw new Error(`tsc failed to type-check Node.js code:\n${output}`, {
+      cause: error,
+    });
+  }
+  log.success('node: imports, process and console type-check under TS 6');
 }
