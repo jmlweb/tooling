@@ -1,5 +1,11 @@
 # @jmlweb/tsconfig-node
 
+## 2.0.2
+
+### Patch Changes
+
+- 8ed526f: Set `compilerOptions.types` to `["node"]` so Node.js globals and `node:` modules resolve under TypeScript 6, which defaults `types` to `[]`. Install `@types/node` alongside the preset.
+
 ## 2.0.1
 
 ### Patch Changes
