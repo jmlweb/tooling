@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 0 |
+| Pending | 1 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 12 |
@@ -17,6 +17,7 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
+| TSK-013 | Fix: vitest-config docs recommend 'vitest typecheck', which runs no type check and exits 1 | P4 |  | 2026-12-01 |
 
 ## Recently Completed
 
