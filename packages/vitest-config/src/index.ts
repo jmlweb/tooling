@@ -13,8 +13,9 @@ import { defineConfig } from 'vitest/config';
  * - Standard reporter configuration
  * - Optimized test execution settings
  *
- * Note: Type checking should be run separately using `vitest typecheck` command
- * for better performance, rather than enabling it in the test configuration.
+ * Note: Type checking is not enabled here. Run `tsc --noEmit` separately: it checks
+ * every file in the project's tsconfig. Vitest's `--typecheck` flag only checks
+ * `*.test-d.ts` files by default.
  *
  * @example
  * ```ts
