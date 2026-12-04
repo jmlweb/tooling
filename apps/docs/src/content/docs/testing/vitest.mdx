@@ -147,7 +147,7 @@ Spread `baseConfig.test` and override what you need (see [Examples](#-examples))
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:typecheck": "vitest typecheck"
+    "test:typecheck": "tsc --noEmit"
   }
 }
 ```
@@ -157,7 +157,7 @@ npm test                  # watch mode
 npm run test:coverage     # single run with coverage
 ```
 
-Type checking is not part of the config: run `vitest typecheck` separately.
+Type checking is not part of the config: run `tsc --noEmit` separately. It checks every file your `tsconfig.json` includes, tests too. Vitest has no `typecheck` subcommand, and its `--typecheck` flag only checks `*.test-d.ts` files by default.
 
 ## 📋 Requirements
 
