@@ -1,5 +1,11 @@
 # @jmlweb/vitest-config
 
+## 3.0.3
+
+### Patch Changes
+
+- 22f4923: Document `tsc --noEmit` for type checking. The docs recommended `vitest typecheck`, which is not a Vitest command: Vitest treats `typecheck` as a file filter and exits 1 with "No test files found".
+
 ## 3.0.2
 
 ### Patch Changes
