@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 0 |
+| Pending | 1 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 13 |
@@ -17,6 +17,7 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
+| TSK-014 | Fix: vitest-config enables globals but docs omit vitest/globals types, so the documented tsc --noEmit fails | P3 |  | 2026-12-05 |
 
 ## Recently Completed
 
