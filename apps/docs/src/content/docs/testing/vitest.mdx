@@ -159,6 +159,19 @@ npm run test:coverage     # single run with coverage
 
 Type checking is not part of the config: run `tsc --noEmit` separately. It checks every file your `tsconfig.json` includes, tests too. Vitest has no `typecheck` subcommand, and its `--typecheck` flag only checks `*.test-d.ts` files by default.
 
+The config sets `globals: true`, so tests can call `describe`, `it` and `expect` without importing them. TypeScript does not know these globals until you add `vitest/globals` to `types`, otherwise `tsc --noEmit` fails with `Cannot find name 'describe'`:
+
+```json
+{
+  "extends": "@jmlweb/tsconfig-base",
+  "compilerOptions": {
+    "types": ["vitest/globals"]
+  }
+}
+```
+
+`types` replaces the default list, so add every other global types package you need (e.g. `"types": ["node", "vitest/globals"]`). TypeScript 6 defaults `types` to `[]`, so nothing is included unless you list it. Skip this if your tests import from `vitest` explicitly.
+
 ## 📋 Requirements
 
 - **Node.js** &gt;= 22.12.0
