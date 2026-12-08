@@ -4,7 +4,9 @@ import chalk from 'chalk';
 
 import {
   createTestFile,
+  execInTestProject,
   importFromTestEnv,
+  readTestFile,
   initTestProject,
   installDependencies,
 } from './utils.mjs';
@@ -35,6 +37,77 @@ export async function testTestingConfigs(packages) {
   for (const pkg of testingPackages) {
     await testTestingPackage(pkg, packages);
   }
+}
+
+const writeTypeCheckConfig = (compilerOptions) =>
+  createTestFile(
+    'tsconfig.json',
+    JSON.stringify(
+      {
+        extends: '@jmlweb/tsconfig-base',
+        compilerOptions: { noEmit: true, ...compilerOptions },
+        include: ['src'],
+      },
+      null,
+      2,
+    ),
+  );
+
+const runTypeCheck = () => {
+  try {
+    execInTestProject('npx tsc --noEmit', { stdio: 'pipe' });
+    return { passed: true, output: '' };
+  } catch (error) {
+    return {
+      passed: false,
+      output: `${error.stdout ?? ''}${error.stderr ?? ''}`,
+    };
+  }
+};
+
+// The config enables `globals: true`, so the documented `tsc --noEmit` must
+// pass on import-free tests once `vitest/globals` is in `types`.
+async function testGlobalsTypeCheck(pkg) {
+  log.info('Test 5: Type checking globals-style tests with tsc --noEmit...');
+
+  const readme = readTestFile(`node_modules/${pkg.name}/README.md`);
+  if (!readme.includes('"types": ["vitest/globals"]')) {
+    throw new Error(
+      'README should document "types": ["vitest/globals"] for tsc --noEmit',
+    );
+  }
+  log.success('README documents "types": ["vitest/globals"]');
+
+  createTestFile(
+    'src/globals.test.ts',
+    `describe('Globals', () => {
+  it('should work without imports', () => {
+    expect(1 + 1).toBe(2);
+  });
+});
+`,
+  );
+
+  writeTypeCheckConfig({});
+  const withoutGlobalsTypes = runTypeCheck();
+  if (
+    withoutGlobalsTypes.passed ||
+    !withoutGlobalsTypes.output.includes("Cannot find name 'describe'")
+  ) {
+    throw new Error(
+      `tsc --noEmit should fail with "Cannot find name 'describe'" without vitest/globals types:\n${withoutGlobalsTypes.output}`,
+    );
+  }
+  log.success('tsc --noEmit fails without vitest/globals types, as expected');
+
+  writeTypeCheckConfig({ types: ['vitest/globals'] });
+  const withGlobalsTypes = runTypeCheck();
+  if (!withGlobalsTypes.passed) {
+    throw new Error(
+      `tsc --noEmit failed with "types": ["vitest/globals"]:\n${withGlobalsTypes.output}`,
+    );
+  }
+  log.success('tsc --noEmit passes with "types": ["vitest/globals"]');
 }
 
 async function testTestingPackage(pkg, allPackages) {
@@ -136,6 +209,10 @@ export default jestConfig;
     log.info('Test 4: Verifying config file structure...');
     // Config file structure is validated by file creation above
     log.success('Config file structure is valid');
+
+    if (pkg.name.includes('vitest-config')) {
+      await testGlobalsTypeCheck(pkg);
+    }
 
     log.success(`✅ All tests passed for ${pkg.name}\n`);
   } catch (error) {
