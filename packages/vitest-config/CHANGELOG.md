@@ -1,5 +1,11 @@
 # @jmlweb/vitest-config
 
+## 3.0.4
+
+### Patch Changes
+
+- a39fcc1: Document adding `"types": ["vitest/globals"]` to `tsconfig.json` so `tsc --noEmit` type checks tests that use the globals enabled by `globals: true`. Without it, `tsc` fails with `Cannot find name 'describe'`.
+
 ## 3.0.3
 
 ### Patch Changes
