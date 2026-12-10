@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 0 |
+| Pending | 1 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 14 |
@@ -17,6 +17,7 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
+| TSK-015 | Fix: eslint-config-react naming-convention rejects non-exported arrow function components | P3 | eslint, react, bug | 2026-12-09 |
 
 ## Recently Completed
 
