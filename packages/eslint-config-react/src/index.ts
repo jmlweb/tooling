@@ -64,13 +64,6 @@ const config = [
           modifiers: ['const', 'exported'],
           format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
         },
-        // Function-typed variables may be components even when not exported
-        // (`const Item = () => <li />`, `memo(...)`, `forwardRef(...)`)
-        {
-          selector: 'variable',
-          types: ['function'],
-          format: ['camelCase', 'PascalCase'],
-        },
         // Allow PascalCase for functions (React components)
         { selector: 'function', format: ['camelCase', 'PascalCase'] },
       ],

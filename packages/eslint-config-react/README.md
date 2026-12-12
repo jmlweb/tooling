@@ -124,7 +124,7 @@ Hooks rules come from `eslint-plugin-react-hooks`. `@eslint-react`'s ports of th
 | `@stylistic/jsx-curly-brace-presence`             | `error` | No unnecessary curly braces                  |
 | `perfectionist/sort-jsx-props`                    | `error` | Reserved, shorthand, regular, then callbacks |
 
-The naming convention is relaxed for components: functions and function-typed variables (`const Item = () => <li />`, `memo(...)`, `forwardRef(...)`) may be `PascalCase`, exported or not. Other variables stay `camelCase` or `UPPER_CASE`. The React version is auto-detected.
+The naming convention is relaxed so functions may be `PascalCase` (components). The React version is auto-detected.
 
 ## 🔄 Import Sorting
 
