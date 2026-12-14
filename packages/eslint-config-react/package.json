@@ -74,7 +74,7 @@
     "@jmlweb/eslint-config-base": "workspace:*",
     "@jmlweb/tsconfig-internal": "workspace:*",
     "@jmlweb/tsdown-config-base": "workspace:*",
-    "@stylistic/eslint-plugin": "^6.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-perfectionist": "^5.14.0",
