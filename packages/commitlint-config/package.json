@@ -60,7 +60,7 @@
     "@commitlint/types": "^21.3.0",
     "@jmlweb/tsconfig-internal": "workspace:*",
     "@jmlweb/tsdown-config-base": "workspace:*",
-    "tsdown": "~0.23.8",
-    "typescript": "^6.0.3"
+    "tsdown": "~0.23.11",
+    "typescript": "^7.1.2"
   }
 }

@@ -38,6 +38,23 @@
       "isIgnored": true
     },
     {
+      "label": "TypeScript 7 removed the JS compiler API that typescript-eslint, ts-jest, @astrojs/check and @eslint-react need, so these projects stay on TypeScript 6",
+      "dependencies": ["typescript"],
+      "dependencyTypes": ["dev", "prod"],
+      "packages": [
+        "@jmlweb/eslint-config-astro",
+        "@jmlweb/eslint-config-base",
+        "@jmlweb/eslint-config-node",
+        "@jmlweb/eslint-config-react",
+        "@jmlweb/jest-config",
+        "@jmlweb/oxlint-config-react",
+        "@jmlweb/test-app",
+        "docs",
+        "react-typescript-app-example"
+      ],
+      "pinVersion": "^6.0.3"
+    },
+    {
       "label": "Ensure consistent versions for all other dependencies",
       "dependencies": ["**"],
       "dependencyTypes": ["dev", "prod"]

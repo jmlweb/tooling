@@ -71,6 +71,8 @@ load();
     peerDeps: {
       '@eslint-react/eslint-plugin': '^5.24.9',
       'eslint-plugin-perfectionist': '^5.12.1',
+      // typescript-eslint does not support TypeScript 7 yet
+      typescript: '~6.0.3',
     },
     files: {
       'oxc-fixtures/Timer.tsx': `import { useEffect, useState } from 'react';

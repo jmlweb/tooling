@@ -58,8 +58,8 @@
     "@jmlweb/tsdown-config-base": "workspace:*",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
-    "tsdown": "~0.23.8",
-    "typescript": "^6.0.3",
+    "tsdown": "~0.23.11",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }

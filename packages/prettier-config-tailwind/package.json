@@ -61,8 +61,8 @@
     "@jmlweb/tsconfig-internal": "workspace:*",
     "@jmlweb/tsdown-config-base": "workspace:*",
     "@types/node": "^24.19.5",
-    "prettier": "^3.10.2",
-    "tsdown": "~0.23.8",
-    "typescript": "^6.0.3"
+    "prettier": "^3.10.3",
+    "tsdown": "~0.23.11",
+    "typescript": "^7.1.2"
   }
 }
