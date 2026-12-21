@@ -71,9 +71,9 @@
   "devDependencies": {
     "@jmlweb/tsconfig-internal": "workspace:*",
     "@jmlweb/tsdown-config-base": "workspace:*",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "tsdown": "~0.23.8",
-    "typescript": "^6.0.3"
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsdown": "~0.23.11",
+    "typescript": "^7.1.2"
   }
 }
