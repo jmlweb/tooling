@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 0 |
+| Pending | 3 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 16 |
@@ -17,6 +17,9 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
+| TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | P3 |  | 2026-12-21 |
+| TSK-018 | Fix: tsup-config-base default build fails under TypeScript 7 because dts needs the compiler API | P3 |  | 2026-12-21 |
+| TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | P3 |  | 2026-12-21 |
 
 ## Recently Completed
 
