@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 3 |
+| Pending | 6 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 16 |
@@ -20,6 +20,9 @@ _No active tasks._
 | TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | P3 |  | 2026-12-21 |
 | TSK-018 | Fix: tsup-config-base default build fails under TypeScript 7 because dts needs the compiler API | P3 |  | 2026-12-21 |
 | TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | P3 |  | 2026-12-21 |
+| TSK-020 | Fix: eslint-config-react crashes on every .jsx file because naming-convention needs type information | P2 |  | 2026-12-23 |
+| TSK-021 | Fix: Publish workflow dry-run still pushes the version commit to main | P3 |  | 2026-12-23 |
+| TSK-022 | Fix: validate:code-blocks fails on clean docs and its fix mode mislabels and de-indents fences | P4 |  | 2026-12-23 |
 
 ## Recently Completed
 
