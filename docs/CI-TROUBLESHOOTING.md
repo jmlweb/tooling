@@ -223,6 +223,10 @@ npm expires a trusted publisher that has not completed a publish within 2 days o
 2. Commit changeset file
 3. Push to main branch
 
+**Problem**: Publish run succeeds but **Version Packages** is skipped
+
+**Solution**: The [release gate](./CI.md#release-gate) stopped it. A notice on the run names the tested commit and the current head of `main` when they differ
+
 **Problem**: Packages not publishing after versioning
 
 **Solutions**:

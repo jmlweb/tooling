@@ -8,6 +8,7 @@ import { testCommitlintConfig } from './test-commitlint.mjs';
 import { testESLintConfigs } from './test-eslint.mjs';
 import { testOxcConfigs } from './test-oxc.mjs';
 import { testPrettierConfigs } from './test-prettier.mjs';
+import { testPublishWorkflow } from './test-publish-workflow.mjs';
 import { testTestingConfigs } from './test-testing-configs.mjs';
 import { testTSConfigs } from './test-tsconfig.mjs';
 import {
@@ -110,6 +111,13 @@ async function main() {
     } catch (error) {
       hasErrors = true;
       log.error(`Commitlint config tests failed: ${error.message}`);
+    }
+
+    try {
+      testPublishWorkflow();
+    } catch (error) {
+      hasErrors = true;
+      log.error(`Publish workflow tests failed: ${error.message}`);
     }
 
     // Step 5: Cleanup

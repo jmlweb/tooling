@@ -4,10 +4,10 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 3 |
+| Pending | 2 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 16 |
+| Complete | 17 |
 
 ## Active Tasks
 
@@ -17,7 +17,6 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
-| TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | P3 |  | 2026-12-21 |
 | TSK-018 | Fix: tsup-config-base default build fails under TypeScript 7 because dts needs the compiler API | P3 |  | 2026-12-21 |
 | TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | P3 |  | 2026-12-21 |
 
@@ -25,6 +24,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | 2026-12-23 |
 | TSK-016 | Fix: Oxlint React integration test crashes since TypeScript 7 became npm latest | 2026-12-21 |
 | TSK-015 | Fix: eslint-config-react naming-convention rejects non-exported arrow function components | 2026-12-11 |
 | TSK-014 | Fix: vitest-config enables globals but docs omit vitest/globals types, so the documented tsc --noEmit fails | 2026-12-07 |
@@ -34,4 +34,3 @@ _No active tasks._
 | TSK-011 | Fix: prettier-config-tailwind fails under pnpm: prettier-plugin-tailwindcss cannot be resolved from the consumer | 2026-11-25 |
 | TSK-010 | Fix: eslint-config-base crashes on every .js/.mjs/.cjs file because type-checked presets are not scoped to TypeScript | 2026-11-23 |
 | TSK-005 | Fix: createJestConfig default transform drops babel-jest for the .js/.jsx tests it matches | 2026-11-21 |
-| TSK-008 | Fix: tsconfig-nextjs @/* path alias resolves inside node_modules, not the project root | 2026-11-19 |
