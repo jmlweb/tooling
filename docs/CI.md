@@ -126,9 +126,26 @@ All third-party actions are pinned to full commit SHAs with the version tag in a
 
 Publishing workflow. Runs after the `CI` workflow succeeds on `main`, or manually (`workflow_dispatch`, optional dry-run):
 
+- **gate**: Decide whether the run may release (see [Release gate](#release-gate))
 - **version**: Version packages using Changesets
 - **detect-changes**: Detect which packages need publishing
 - **publish**: Publish packages to npm in parallel via trusted publishing (OIDC); setup in [CI-TROUBLESHOOTING.md](./CI-TROUBLESHOOTING.md#publishing-issues)
+
+#### Release gate
+
+A run started by `CI` releases only when all of these hold; otherwise every later job is skipped:
+
+- The `CI` run was triggered by a `push`, not by a pull request
+- The `CI` run succeeded
+- The commit it tested (`workflow_run.head_sha`) is still the head of `main`
+
+When `main` has moved on, the newer commit's own `CI` run triggers the release. If that run fails or never starts (`[skip ci]`), nothing is released until the next successful push or a manual run.
+
+If `main` moves after the gate passes, the run still uses the tested commit. Pushing the version commit is then rejected and the run fails without publishing.
+
+Manual runs (`workflow_dispatch`), including dry runs, bypass the gate: check that `CI` passed first.
+
+`apps/integration-tests/scripts/test-publish-workflow.mjs` tests the gate.
 
 ### `.github/workflows/deploy-docs.yml`
 
