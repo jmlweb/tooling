@@ -20,6 +20,42 @@ const reactHooksPortsOff = Object.fromEntries(
   ).map((rule) => [rule.replace(/^react-hooks\//, '@eslint-react/'), 'off']),
 );
 
+// Functions may be React components, so they accept PascalCase
+const FUNCTION_NAMING = {
+  selector: 'function',
+  format: ['camelCase', 'PascalCase'],
+};
+
+const TSX_NAMING_CONVENTION = [
+  'error',
+  { selector: 'typeLike', format: ['PascalCase'] },
+  { selector: 'variable', format: ['camelCase', 'UPPER_CASE'] },
+  {
+    selector: 'variable',
+    modifiers: ['const', 'exported'],
+    format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
+  },
+  // Function-typed variables may be components even when not exported
+  // (`const Item = () => <li />`, `memo(...)`, `forwardRef(...)`)
+  {
+    selector: 'variable',
+    types: ['function'],
+    format: ['camelCase', 'PascalCase'],
+  },
+  FUNCTION_NAMING,
+];
+
+/**
+ * JavaScript files have no type information, and a `types` selector throws
+ * without it. Components cannot be told apart from data there, so every
+ * variable accepts PascalCase.
+ */
+const JSX_NAMING_CONVENTION = [
+  'error',
+  { selector: 'variable', format: ['camelCase', 'UPPER_CASE', 'PascalCase'] },
+  FUNCTION_NAMING,
+];
+
 /**
  * React ESLint configuration that extends the base TypeScript config.
  * Includes React-specific rules, hooks rules, and JSX best practices.
@@ -54,27 +90,6 @@ const config = [
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
 
-      // Override naming convention to allow PascalCase for React components
-      '@typescript-eslint/naming-convention': [
-        'error',
-        { selector: 'typeLike', format: ['PascalCase'] },
-        { selector: 'variable', format: ['camelCase', 'UPPER_CASE'] },
-        {
-          selector: 'variable',
-          modifiers: ['const', 'exported'],
-          format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
-        },
-        // Function-typed variables may be components even when not exported
-        // (`const Item = () => <li />`, `memo(...)`, `forwardRef(...)`)
-        {
-          selector: 'variable',
-          types: ['function'],
-          format: ['camelCase', 'PascalCase'],
-        },
-        // Allow PascalCase for functions (React components)
-        { selector: 'function', format: ['camelCase', 'PascalCase'] },
-      ],
-
       // Not in @eslint-react's recommended set, or stricter than its default
       '@eslint-react/jsx-no-children-prop': 'error',
       '@eslint-react/dom-no-unknown-property': 'error',
@@ -106,6 +121,14 @@ const config = [
         },
       ],
     },
+  },
+  {
+    files: ['**/*.tsx'],
+    rules: { '@typescript-eslint/naming-convention': TSX_NAMING_CONVENTION },
+  },
+  {
+    files: ['**/*.jsx'],
+    rules: { '@typescript-eslint/naming-convention': JSX_NAMING_CONVENTION },
   },
 ] as Linter.Config[];
 

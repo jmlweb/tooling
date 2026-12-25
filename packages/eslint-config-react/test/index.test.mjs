@@ -21,6 +21,10 @@ const SOURCES = {
     'export const Button = () => <button type="button" />;\n\nexport function Card() {\n  return <div />;\n}\n',
   'pascal-data.tsx':
     'const Settings = { size: 1 };\n\nexport const readSize = () => Settings.size;\n',
+  'components.jsx':
+    'const Item = () => <li />;\n\nfunction Footer() {\n  return <footer />;\n}\n\nexport const List = () => (\n  <ul>\n    <Item />\n    <Footer />\n  </ul>\n);\n',
+  'snake-case.jsx':
+    'const list_item = () => <li />;\n\nexport const List = () => <ul>{list_item()}</ul>;\n',
 };
 
 const TSCONFIG = {
@@ -89,6 +93,19 @@ try {
         assert.match(errors[0].message, /Settings/);
       },
     );
+
+    await t.test(
+      'allows non-exported PascalCase components in .jsx without type information',
+      async () => {
+        assert.deepEqual(await lint('components.jsx'), []);
+      },
+    );
+
+    await t.test('still rejects snake_case variables in .jsx', async () => {
+      const errors = await lint('snake-case.jsx');
+      assert.equal(errors.length, 1);
+      assert.match(errors[0].message, /list_item/);
+    });
   });
 } finally {
   await rm(cwd, { recursive: true, force: true });

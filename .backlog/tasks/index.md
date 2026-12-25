@@ -4,10 +4,10 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 5 |
+| Pending | 4 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 17 |
+| Complete | 18 |
 
 ## Active Tasks
 
@@ -19,7 +19,6 @@ _No active tasks._
 |----|-------|----------|------|---------|
 | TSK-018 | Fix: tsup-config-base default build fails under TypeScript 7 because dts needs the compiler API | P3 |  | 2026-12-21 |
 | TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | P3 |  | 2026-12-21 |
-| TSK-020 | Fix: eslint-config-react crashes on every .jsx file because naming-convention needs type information | P2 |  | 2026-12-23 |
 | TSK-021 | Fix: Publish workflow dry-run still pushes the version commit to main | P3 |  | 2026-12-23 |
 | TSK-022 | Fix: validate:code-blocks fails on clean docs and its fix mode mislabels and de-indents fences | P4 |  | 2026-12-23 |
 
@@ -27,6 +26,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-020 | Fix: eslint-config-react crashes on every .jsx file because naming-convention needs type information | 2026-12-25 |
 | TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | 2026-12-23 |
 | TSK-016 | Fix: Oxlint React integration test crashes since TypeScript 7 became npm latest | 2026-12-21 |
 | TSK-015 | Fix: eslint-config-react naming-convention rejects non-exported arrow function components | 2026-12-11 |
@@ -36,4 +36,3 @@ _No active tasks._
 | TSK-009 | Fix: tsconfig-internal outDir resolves to the shared config package, not each consuming package | 2026-11-27 |
 | TSK-011 | Fix: prettier-config-tailwind fails under pnpm: prettier-plugin-tailwindcss cannot be resolved from the consumer | 2026-11-25 |
 | TSK-010 | Fix: eslint-config-base crashes on every .js/.mjs/.cjs file because type-checked presets are not scoped to TypeScript | 2026-11-23 |
-| TSK-005 | Fix: createJestConfig default transform drops babel-jest for the .js/.jsx tests it matches | 2026-11-21 |
