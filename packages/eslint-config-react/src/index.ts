@@ -52,6 +52,7 @@ const TSX_NAMING_CONVENTION = [
  */
 const JSX_NAMING_CONVENTION = [
   'error',
+  { selector: 'typeLike', format: ['PascalCase'] },
   { selector: 'variable', format: ['camelCase', 'UPPER_CASE', 'PascalCase'] },
   FUNCTION_NAMING,
 ];

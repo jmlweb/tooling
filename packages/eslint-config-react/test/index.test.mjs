@@ -25,6 +25,7 @@ const SOURCES = {
     'const Item = () => <li />;\n\nfunction Footer() {\n  return <footer />;\n}\n\nexport const List = () => (\n  <ul>\n    <Item />\n    <Footer />\n  </ul>\n);\n',
   'snake-case.jsx':
     'const list_item = () => <li />;\n\nexport const List = () => <ul>{list_item()}</ul>;\n',
+  'snake-case-class.jsx': 'class my_widget {}\n\nexport { my_widget };\n',
 };
 
 const TSCONFIG = {
@@ -105,6 +106,12 @@ try {
       const errors = await lint('snake-case.jsx');
       assert.equal(errors.length, 1);
       assert.match(errors[0].message, /list_item/);
+    });
+
+    await t.test('rejects non-PascalCase class names in .jsx', async () => {
+      const errors = await lint('snake-case-class.jsx');
+      assert.equal(errors.length, 1);
+      assert.match(errors[0].message, /my_widget/);
     });
   });
 } finally {
