@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 4 |
+| Pending | 7 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 18 |
@@ -21,6 +21,9 @@ _No active tasks._
 | TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | P3 |  | 2026-12-21 |
 | TSK-021 | Fix: Publish workflow dry-run still pushes the version commit to main | P3 |  | 2026-12-23 |
 | TSK-022 | Fix: validate:code-blocks fails on clean docs and its fix mode mislabels and de-indents fences | P4 |  | 2026-12-23 |
+| TSK-023 | Fix: createTsupCliConfig emits a CLI that is a syntax error when the source already has a shebang | P3 |  | 2026-12-25 |
+| TSK-024 | Fix: eslint-config-base-js and oxlint-config-base lint .cjs files as ES modules and reject require and module | P3 |  | 2026-12-25 |
+| TSK-025 | Fix: pnpm audit reports three high advisories in domutils and parse5 that Dependabot could not fix | P3 |  | 2026-12-25 |
 
 ## Recently Completed
 
