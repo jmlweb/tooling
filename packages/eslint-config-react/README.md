@@ -126,6 +126,8 @@ Hooks rules come from `eslint-plugin-react-hooks`. `@eslint-react`'s ports of th
 
 The naming convention is relaxed for components: functions and function-typed variables (`const Item = () => <li />`, `memo(...)`, `forwardRef(...)`) may be `PascalCase`, exported or not. Other variables stay `camelCase` or `UPPER_CASE`. The React version is auto-detected.
 
+In `.jsx` files there is no type information to tell components from data, so any variable may be `camelCase`, `UPPER_CASE` or `PascalCase`. Functions and classes follow the same rules as in `.tsx`.
+
 ## 🔄 Import Sorting
 
 Imports are sorted and type-only imports are enforced.
