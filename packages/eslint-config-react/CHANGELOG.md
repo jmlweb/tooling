@@ -1,5 +1,11 @@
 # @jmlweb/eslint-config-react
 
+## 6.0.8
+
+### Patch Changes
+
+- 280a264: Fix the crash on every `.jsx` file. The naming convention used a selector that needs type information, which `.jsx` files do not have. `.jsx` files now use an untyped variant where any variable may be `PascalCase`; `.tsx` files are unchanged.
+
 ## 6.0.7
 
 ### Patch Changes
