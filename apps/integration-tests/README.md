@@ -26,7 +26,7 @@ Runs in CI (see [`docs/CI.md`](../../docs/CI.md)).
 | `test-eslint.mjs`           | ESLint configs                                                                       |
 | `test-tsconfig.mjs`         | TypeScript configs                                                                   |
 | `test-testing-configs.mjs`  | Vitest and Jest configs                                                              |
-| `test-build-tools.mjs`      | tsup, tsdown (real build), Vite, PostCSS configs                                     |
+| `test-build-tools.mjs`      | tsup (TypeScript 7 build), tsdown (real build), Vite, PostCSS configs                |
 | `test-commitlint.mjs`       | Commitlint config                                                                    |
 | `test-publish-workflow.mjs` | Release gate of `publish.yml`; needs no packed packages, so it also runs on its own  |
 

@@ -3,6 +3,7 @@
 import chalk from 'chalk';
 
 import {
+  createTestEnvironment,
   createTestFile,
   execInTestProject,
   importFromTestEnv,
@@ -38,6 +39,9 @@ export async function testBuildToolConfigs(packages) {
 
   for (const pkg of buildToolPackages) {
     await testBuildToolPackage(pkg, packages);
+    if (pkg.name.includes('tsup-config')) {
+      testTsupBuildWithTypeScript7(pkg, packages);
+    }
   }
 }
 
@@ -172,6 +176,57 @@ export default defineConfig({
  * `exports` layout our packages publish (.js/.cjs/.d.ts/.d.cts)
  */
 function testTsdownBuild(pkg) {
+  createLibrarySources();
+  createTestFile(
+    'tsdown.config.ts',
+    `import { createTsdownConfig } from '${pkg.name}';
+
+export default createTsdownConfig();
+`,
+  );
+
+  execInTestProject('pnpm exec tsdown', { stdio: 'inherit' });
+
+  assertDualFormatOutput('tsdown');
+}
+
+/**
+ * Build with the TypeScript 7 setup documented in the tsup-config-base README:
+ * tsup needs the TypeScript 6 compiler API under the name `typescript`
+ */
+function testTsupBuildWithTypeScript7(pkg, allPackages) {
+  log.section(`Testing ${pkg.name} with TypeScript 7`);
+
+  // A failed declaration build leaves older declaration files in dist, so start
+  // without the output of another package's build
+  createTestEnvironment();
+  initTestProject(allPackages, { directDependencies: [pkg.name] });
+  installDependencies({
+    tsup: '^9.0.0',
+    typescript: 'npm:@typescript/typescript6@^6.0.2',
+    '@typescript/native': 'npm:typescript@^7.1.2',
+  });
+
+  createLibrarySources();
+  createTestFile(
+    'tsup.config.ts',
+    `import { createTsupConfig } from '${pkg.name}';
+
+export default createTsupConfig();
+`,
+  );
+
+  const compilerVersion = execInTestProject('pnpm exec tsc --version').trim();
+  if (!compilerVersion.startsWith('Version 7.')) {
+    throw new Error(`Expected tsc to be TypeScript 7, got: ${compilerVersion}`);
+  }
+  execInTestProject('pnpm exec tsc --noEmit', { stdio: 'inherit' });
+  execInTestProject('pnpm exec tsup', { stdio: 'inherit' });
+
+  assertDualFormatOutput('tsup');
+}
+
+function createLibrarySources() {
   createTestFile(
     'src/index.ts',
     `export const greet = (name: string): string => \`hello \${name}\`;
@@ -190,16 +245,9 @@ function testTsdownBuild(pkg) {
       include: ['src'],
     }),
   );
-  createTestFile(
-    'tsdown.config.ts',
-    `import { createTsdownConfig } from '${pkg.name}';
+}
 
-export default createTsdownConfig();
-`,
-  );
-
-  execInTestProject('pnpm exec tsdown', { stdio: 'inherit' });
-
+function assertDualFormatOutput(tool) {
   const expectedFiles = [
     'dist/index.js',
     'dist/index.cjs',
@@ -208,7 +256,7 @@ export default createTsdownConfig();
   ];
   const missingFiles = expectedFiles.filter((file) => !testFileExists(file));
   if (missingFiles.length > 0) {
-    throw new Error(`tsdown build is missing: ${missingFiles.join(', ')}`);
+    throw new Error(`${tool} build is missing: ${missingFiles.join(', ')}`);
   }
-  log.success('tsdown build emitted .js, .cjs, .d.ts and .d.cts');
+  log.success(`${tool} build emitted .js, .cjs, .d.ts and .d.cts`);
 }
