@@ -79,7 +79,7 @@ function testTailwindPnpmConsumer(allPackages) {
     ESM: {
       '.prettierrc.mjs': `export { default } from '${TAILWIND_CONFIG_NAME}';\n`,
     },
-    // The CJS build exports the config as `exports.default` (cjsDefault: false)
+    // The CJS build exports the config as `exports.default` (outputOptions.exports: 'named')
     CJS: {
       '.prettierrc.cjs': `module.exports = require('${TAILWIND_CONFIG_NAME}').default;\n`,
     },

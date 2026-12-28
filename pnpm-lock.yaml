@@ -482,8 +482,8 @@ importers:
         specifier: workspace:*
         version: link:../tsdown-config-base
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -516,8 +516,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -550,8 +550,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -580,8 +580,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -617,8 +617,8 @@ importers:
         specifier: ^17.15.1
         version: 17.15.1
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -663,8 +663,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -693,8 +693,8 @@ importers:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.29.7(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.11)(supports-color@8.1.1))(typescript@6.0.3)
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -711,8 +711,8 @@ importers:
         specifier: ^0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.76.0))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -732,8 +732,8 @@ importers:
         specifier: ^7.1.2000
         version: 7.1.2000
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -760,8 +760,8 @@ importers:
         specifier: ^7.1.2000
         version: 7.1.2000
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -791,8 +791,8 @@ importers:
         specifier: ^7.1.2000
         version: 7.1.2000
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -809,8 +809,8 @@ importers:
         specifier: ^3.10.3
         version: 3.10.3
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -837,8 +837,8 @@ importers:
         specifier: ^3.10.3
         version: 3.10.3
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -896,8 +896,8 @@ importers:
         specifier: workspace:*
         version: link:../tsconfig-internal
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -911,8 +911,8 @@ importers:
         specifier: workspace:*
         version: link:../tsdown-config-base
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       tsup:
         specifier: ^9.0.0
         version: 9.0.0(jiti@2.6.1)(postcss@8.5.34)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
@@ -932,8 +932,8 @@ importers:
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.6(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)(yaml@2.9.1))
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -956,8 +956,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       tsdown:
-        specifier: ~0.23.11
-        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
+        specifier: ~0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -7123,14 +7123,14 @@ packages:
   ts-pattern@5.9.2:
     resolution: {integrity: sha512-qAf+7M7Jjk7uebZeIo9uEzyintfuRtgHdzM9dqxRKcMi2dt76Ec+FH2wW3bnU9TuGLkZIJLoLs7cCQnU7Tu8ig==}
 
-  tsdown@0.23.11:
-    resolution: {integrity: sha512-xxQ5u3Lnn0l32cQ34RvQOeY6TBpkTnNkYWaSE72tM8GsiO9I2qILBqanHJauJpTe9H5jzcLfAED0HSVoifRDXw==}
+  tsdown@0.23.12:
+    resolution: {integrity: sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.11
-      '@tsdown/exe': 0.23.11
+      '@tsdown/css': 0.23.12
+      '@tsdown/exe': 0.23.12
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -13609,11 +13609,11 @@ snapshots:
       nlcst-to-string: 4.0.0
       unist-util-visit: 5.1.0
 
-  rolldown-plugin-dts@0.31.3(@volar/typescript@2.4.28(typescript@6.0.3))(rolldown@1.5.1)(typescript@6.0.3):
+  rolldown-plugin-dts@0.31.3(@volar/typescript@2.4.28(typescript@6.0.3))(rolldown@1.6.0)(typescript@6.0.3):
     dependencies:
       get-tsconfig: 5.0.0-beta.7
       obug: 3.0.0
-      rolldown: 1.5.1
+      rolldown: 1.6.0
       yuku: 0.30.2
     optionalDependencies:
       '@volar/typescript': 2.4.28(typescript@6.0.3)
@@ -13621,11 +13621,11 @@ snapshots:
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  rolldown-plugin-dts@0.31.3(@volar/typescript@2.4.28(typescript@7.1.2))(rolldown@1.5.1)(typescript@7.1.2):
+  rolldown-plugin-dts@0.31.3(@volar/typescript@2.4.28(typescript@7.1.2))(rolldown@1.6.0)(typescript@7.1.2):
     dependencies:
       get-tsconfig: 5.0.0-beta.7
       obug: 3.0.0
-      rolldown: 1.5.1
+      rolldown: 1.6.0
       yuku: 0.30.2
     optionalDependencies:
       '@volar/typescript': 2.4.28(typescript@7.1.2)
@@ -14243,7 +14243,7 @@ snapshots:
 
   ts-pattern@5.9.2: {}
 
-  tsdown@0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3):
+  tsdown@0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@6.0.3))(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -14252,8 +14252,8 @@ snapshots:
       import-without-cache: 0.4.1
       obug: 3.0.0
       picomatch: 4.0.7
-      rolldown: 1.5.1
-      rolldown-plugin-dts: 0.31.3(@volar/typescript@2.4.28(typescript@6.0.3))(rolldown@1.5.1)(typescript@6.0.3)
+      rolldown: 1.6.0
+      rolldown-plugin-dts: 0.31.3(@volar/typescript@2.4.28(typescript@6.0.3))(rolldown@1.6.0)(typescript@6.0.3)
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
@@ -14271,7 +14271,7 @@ snapshots:
       - tsrs
       - vue-tsc
 
-  tsdown@0.23.11(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2):
+  tsdown@0.23.12(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.28(typescript@7.1.2))(publint@0.3.25)(tsx@4.23.16)(typescript@7.1.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -14280,8 +14280,8 @@ snapshots:
       import-without-cache: 0.4.1
       obug: 3.0.0
       picomatch: 4.0.7
-      rolldown: 1.5.1
-      rolldown-plugin-dts: 0.31.3(@volar/typescript@2.4.28(typescript@7.1.2))(rolldown@1.5.1)(typescript@7.1.2)
+      rolldown: 1.6.0
+      rolldown-plugin-dts: 0.31.3(@volar/typescript@2.4.28(typescript@7.1.2))(rolldown@1.6.0)(typescript@7.1.2)
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
