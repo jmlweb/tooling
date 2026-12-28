@@ -113,14 +113,14 @@ npm run typecheck
 ## 📋 Requirements
 
 - **Node.js** >= 22.12.0
-- **TypeScript** >= 5.0.0
+- **TypeScript** >= 5.8.0
 - **Astro** >= 4.0.0
 
 ## 📦 Peer Dependencies
 
 - `@jmlweb/tsconfig-base` (^2.0.0)
 - `astro` (>=4.0.0)
-- `typescript` (>=5.0.0)
+- `typescript` (>=5.8.0)
 
 ## 🔗 Related Packages
 

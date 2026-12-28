@@ -148,6 +148,28 @@ jobs:
         if: steps.download-artifacts.outcome == 'success'
         run: pnpm check:exports
 
+  # Not in the integration-test job: that one rebuilds every dist folder,
+  # which breaks unit tests reading dist next to it
+  unit-test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # Shallow clone sufficient - no git operations needed
+          fetch-depth: 1
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+
+      - name: Run package unit tests
+        run: pnpm turbo run test --filter='./packages/*'
+        env:
+          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
   integration-test:
     name: Integration Tests
     runs-on: ubuntu-latest
@@ -173,7 +195,7 @@ jobs:
     name: CI Status Check
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [validate-format, validate-lint, validate-deps, build, test-pack, integration-test]
+    needs: [validate-format, validate-lint, validate-deps, build, test-pack, unit-test, integration-test]
     if: always()
     steps:
       - name: Check job results
@@ -183,6 +205,7 @@ jobs:
              [ "${{ needs.validate-deps.result }}" != "success" ] || \
              [ "${{ needs.build.result }}" != "success" ] || \
              [ "${{ needs.test-pack.result }}" != "success" ] || \
+             [ "${{ needs.unit-test.result }}" != "success" ] || \
              [ "${{ needs.integration-test.result }}" != "success" ]; then
             echo "One or more CI jobs failed"
             exit 1

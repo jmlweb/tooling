@@ -12,7 +12,7 @@
 - 🧩 **@eslint-react**: Its `recommended-typescript` rules, run as an Oxlint JS plugin
 - 🔤 **Sorted JSX props**: Reserved first, then shorthand, callbacks last
 - 🎨 **JSX style**: PascalCase components, self-closing tags, no needless curly braces
-- 🔒 **Everything from the base config**: Strict TypeScript rules, no enums, named exports only
+- 🔒 **Everything from the base config**: Strict TypeScript rules, named exports only
 
 ## 📦 Installation
 

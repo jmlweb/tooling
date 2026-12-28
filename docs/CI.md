@@ -110,6 +110,7 @@ Main CI workflow that runs on every push and pull request:
 - **test-pack**: Package publishing validation
   - Uses `scripts/test-pack.mjs` to pack and validate tarballs
   - Runs `pnpm check:exports` (publint in strict mode and Are The Types Wrong) on every built package
+- **unit-test**: `pnpm turbo run test --filter='./packages/*'` (each package's `test` script, after its build)
 - **integration-test**: `pnpm integration:test`
 - **status-check**: Final status aggregation
 

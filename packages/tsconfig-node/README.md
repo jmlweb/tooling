@@ -116,12 +116,12 @@ npm run typecheck
 ## 📋 Requirements
 
 - **Node.js** >= 22.12.0
-- **TypeScript** >= 5.0.0
+- **TypeScript** >= 5.8.0
 
 ## 📦 Peer Dependencies
 
 - `@jmlweb/tsconfig-base` (^2.0.0)
-- `typescript` (>=5.0.0)
+- `typescript` (>=5.8.0)
 
 Install `@types/node` as a dev dependency too: the preset sets `types: ["node"]`.
 
