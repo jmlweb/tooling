@@ -1,12 +1,14 @@
 ---
 id: TSK-023
 title: Fix: createTsupCliConfig emits a CLI that is a syntax error when the source already has a shebang
-status: pending
+status: complete
 priority: P3
 tags: []
 created: 2026-12-25
 source: report/RPT-023
 depends-on: []
+completed: 2026-12-28
+started: 2026-12-28
 ---
 
 # Fix: createTsupCliConfig emits a CLI that is a syntax error when the source already has a shebang
@@ -33,3 +35,5 @@ Match the behaviour of `@jmlweb/tsdown-config-base`, which keeps the source's ow
 ## Progress Log
 
 - [2026-12-25] Created
+- [2026-12-28] Closed without a fix: the package is deprecated on npm and removed from the repository (2026-12-29), so the acceptance criteria no longer apply
+- [2026-12-28] Completed

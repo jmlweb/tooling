@@ -51,19 +51,6 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Prettier',
-          items: [
-            {
-              label: 'base',
-              link: '/prettier/base',
-            },
-            {
-              label: 'tailwind',
-              link: '/prettier/tailwind',
-            },
-          ],
-        },
-        {
           label: 'Oxlint',
           items: [
             {
@@ -77,31 +64,6 @@ export default defineConfig({
             {
               label: 'node',
               link: '/oxlint/node',
-            },
-          ],
-        },
-        {
-          label: 'ESLint',
-          items: [
-            {
-              label: 'base-js',
-              link: '/eslint/base-js',
-            },
-            {
-              label: 'base',
-              link: '/eslint/base',
-            },
-            {
-              label: 'react',
-              link: '/eslint/react',
-            },
-            {
-              label: 'node',
-              link: '/eslint/node',
-            },
-            {
-              label: 'astro',
-              link: '/eslint/astro',
             },
           ],
         },
@@ -137,35 +99,14 @@ export default defineConfig({
               label: 'vitest',
               link: '/testing/vitest',
             },
-            {
-              label: 'jest',
-              link: '/testing/jest',
-            },
           ],
         },
         {
           label: 'Build Tools',
           items: [
             {
-              label: 'tsup',
-              link: '/build-tools/base',
-            },
-            {
               label: 'tsdown',
               link: '/build-tools/tsdown',
-            },
-            {
-              label: 'vite',
-              link: '/build-tools/vite',
-            },
-          ],
-        },
-        {
-          label: 'Commit',
-          items: [
-            {
-              label: 'commitlint',
-              link: '/commit/commitlint',
             },
           ],
         },

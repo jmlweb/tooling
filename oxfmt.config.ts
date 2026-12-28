@@ -8,8 +8,7 @@ export default defineConfig({
   overrides: [
     {
       files: [
-        // Intentionally unsorted fixtures and "before" examples
-        'apps/test-app/fixtures/**',
+        // "Before" examples are intentionally unsorted
         '**/*.md',
       ],
       options: {

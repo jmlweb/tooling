@@ -1,12 +1,14 @@
 ---
 id: TSK-019
 title: Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript
-status: pending
+status: complete
 priority: P3
 tags: []
 created: 2026-12-21
 source: report/RPT-019
 depends-on: []
+completed: 2026-12-28
+started: 2026-12-28
 ---
 
 # Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript
@@ -32,3 +34,5 @@ depends-on: []
 ## Progress Log
 
 - [2026-12-21] Created
+- [2026-12-28] Closed without a fix: the package is deprecated on npm and removed from the repository (2026-12-29), so the acceptance criteria no longer apply
+- [2026-12-28] Completed

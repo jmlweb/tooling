@@ -6,7 +6,7 @@ tableOfContents: true
 
 [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) are the recommended formatter and linter for new projects. They are written in Rust, run in milliseconds, and the `@jmlweb` Oxc packages keep the same conventions as the Prettier and ESLint ones.
 
-The Prettier and ESLint packages are in maintenance mode: they keep receiving dependency and security updates, but no new rules. Migrate a project when you are already touching its formatting or lint setup.
+The Prettier and ESLint packages are deprecated: the published versions keep working, but they get no updates. Migrate when you can.
 
 ## Which Packages to Use
 
@@ -16,7 +16,7 @@ The Prettier and ESLint packages are in maintenance mode: they keep receiving de
 | TypeScript library | `@jmlweb/oxfmt-config-base` | `@jmlweb/oxlint-config-base`                                                    |
 | React              | `@jmlweb/oxfmt-config-base` | `@jmlweb/oxlint-config-react`                                                   |
 | Node.js            | `@jmlweb/oxfmt-config-base` | `@jmlweb/oxlint-config-node`                                                    |
-| Astro              | `@jmlweb/oxfmt-config-base` | `@jmlweb/oxlint-config-base` + `@jmlweb/eslint-config-astro` for `.astro` files |
+| Astro              | `@jmlweb/oxfmt-config-base` | `@jmlweb/oxlint-config-base` (script blocks of `.astro` files only)             |
 
 Each package page lists what it replaces and what it does not port.
 
@@ -148,15 +148,7 @@ export default defineConfig({
 
 ## Astro Projects
 
-Oxlint only lints the `<script>` blocks of `.astro` files, and cannot run `eslint-plugin-astro`. Keep `@jmlweb/eslint-config-astro` for `.astro` files and lint everything else with Oxlint:
-
-```json
-{
-  "scripts": {
-    "lint": "oxlint && eslint \"src/**/*.astro\""
-  }
-}
-```
+Oxlint only lints the `<script>` blocks of `.astro` files, and cannot run `eslint-plugin-astro`. `@jmlweb/eslint-config-astro` is deprecated, so templates need `eslint-plugin-astro` with your own ESLint config, or go unlinted.
 
 Oxfmt does not format `.astro` files either.
 

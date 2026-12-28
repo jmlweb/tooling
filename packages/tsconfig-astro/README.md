@@ -125,7 +125,6 @@ npm run typecheck
 ## 🔗 Related Packages
 
 - [`@jmlweb/tsconfig-base`](../tsconfig-base) - base config extended by this package
-- [`@jmlweb/eslint-config-astro`](../eslint-config-astro) - ESLint configuration for Astro
 - [`@jmlweb/oxfmt-config-base`](../oxfmt-config-base) - Oxfmt configuration (recommended)
 
 ## 🔄 Migration Guide

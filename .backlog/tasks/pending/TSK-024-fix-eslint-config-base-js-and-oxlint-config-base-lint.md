@@ -34,3 +34,4 @@ RPT-024 has the reproduction and the two overrides that fixed it in a scratch pr
 ## Progress Log
 
 - [2026-12-25] Created
+- [2026-12-28] eslint-config-base-js is deprecated and removed (2026-12-29). Only the oxlint-config-base half of this task still applies

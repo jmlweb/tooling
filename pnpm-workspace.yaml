@@ -13,12 +13,11 @@ overrides:
   '@emnapi/core@>=2.0.0-0 <2.0.0': '^1.11.3'
   '@emnapi/runtime@>=2.0.0-0 <2.0.0': '^1.11.3'
 
-# No patched release exists for these; both are build/test-time only transitive dependencies.
+# No patched release exists for this; it is a build-time only transitive dependency.
 # Remove an entry once the advisory has a fix.
 auditConfig:
   ignoreGhsas:
     - GHSA-vfj7-8cjw-p6xm # braces, via starlight-llms-txt
-    - GHSA-hp3w-g68c-fv3c # sprintf-js, via jest
 
 minimumReleaseAgeExclude:
   - '@astrojs/check@0.9.12'

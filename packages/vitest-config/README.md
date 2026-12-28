@@ -128,7 +128,7 @@ Coverage excludes `*.d.ts`, `*.config.{ts,js}`, `dist`, `build`, `node_modules`,
 - ✅ Enforced coverage with a shared baseline
 - ✅ Node.js libraries, CLIs and APIs, or browser code with `environment: 'jsdom'`
 
-Not for you if you use Jest: see [`@jmlweb/jest-config`](../jest-config) (maintenance mode).
+Not for you if you use Jest: `@jmlweb/jest-config` is deprecated.
 
 ## 🔧 Extending the Configuration
 
@@ -178,11 +178,9 @@ The config sets `globals: true`, so tests can call `describe`, `it` and `expect`
 
 ## 🔗 Related Packages
 
-- [`@jmlweb/vite-config`](../vite-config) - Vite base config
 - [`@jmlweb/tsconfig-base`](../tsconfig-base) - TypeScript configuration
 - [`@jmlweb/oxlint-config-base`](../oxlint-config-base) - Oxlint config
 - [`@jmlweb/oxfmt-config-base`](../oxfmt-config-base) - Oxfmt config
-- [`@jmlweb/jest-config`](../jest-config) - Jest alternative (maintenance mode)
 
 ## 🔄 Migration Guide
 

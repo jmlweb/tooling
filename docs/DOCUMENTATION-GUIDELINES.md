@@ -51,14 +51,12 @@ Update docs in the same change as the code.
 
 ### New package checklist
 
-| File                                      | Update                                                |
-| ----------------------------------------- | ----------------------------------------------------- |
-| `README.md`                               | Packages table, compatibility matrix, analytics table |
-| `docs/SPECS.md`                           | Package description, project structure, roadmap       |
-| `packages/commitlint-config/src/index.ts` | Package scope                                         |
-| `packages/commitlint-config/README.md`    | Scope in documentation                                |
-| `apps/README.md`                          | If used by an example app                             |
-| `packages/<name>/README.md`               | Per [`README-STANDARDS.md`](./README-STANDARDS.md)    |
+| File                        | Update                                                |
+| --------------------------- | ----------------------------------------------------- |
+| `README.md`                 | Packages table, compatibility matrix, analytics table |
+| `docs/SPECS.md`             | Package description, project structure, roadmap       |
+| `apps/README.md`            | If used by an example app                             |
+| `packages/<name>/README.md` | Per [`README-STANDARDS.md`](./README-STANDARDS.md)    |
 
 Before marking a package done, verify all rows. Reviewers check that docs accompany code.
 

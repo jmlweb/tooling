@@ -102,7 +102,7 @@ Fixed order; do not reorder.
 
 Allowed between the standard ones when a package needs them:
 
-- `## 🔄 Import Sorting`: ESLint packages, with before/after
+- `## 🔄 Import Sorting`: `oxfmt-config-base`, with before/after
 - Subsections under Configuration Details for complex packages
 
 ## Formatting
@@ -134,7 +134,7 @@ Update:
 4. Add a migration guide for breaking changes
 5. Keep examples in sync with the API
 
-Reference READMEs: `prettier-config-base` (simple), `eslint-config-base` (complex), `tsconfig-base` (TypeScript), `vitest-config` (testing).
+Reference READMEs: `oxfmt-config-base` (simple), `oxlint-config-base` (complex), `tsconfig-base` (TypeScript), `vitest-config` (testing).
 
 ## Checklist
 

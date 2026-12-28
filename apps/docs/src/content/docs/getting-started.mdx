@@ -12,11 +12,9 @@ jmlweb-tooling is a collection of shared configuration packages that provide con
 
 - **Oxfmt** - Fast code formatting with import sorting (recommended)
 - **Oxlint** - Fast linting for JavaScript, TypeScript, React and Node.js, with type-aware rules (recommended)
-- **Prettier and ESLint** - The previous formatter and linter configurations, in maintenance mode
 - **TypeScript** - Strict TypeScript configurations for various project types
-- **Testing** - Pre-configured Vitest and Jest setups
-- **Build Tools** - Ready-to-use tsdown and Vite configurations
-- **Commit Linting** - Conventional Commits enforcement
+- **Testing** - Pre-configured Vitest setup
+- **Build Tools** - Ready-to-use tsdown configuration
 
 ### Why Use Shared Configurations?
 
@@ -129,7 +127,7 @@ Your project is now configured with Oxfmt, Oxlint and TypeScript!
 
 The TypeScript configurations set `erasableSyntaxOnly`, which rejects enums, namespaces and constructor parameter properties. The linter does not ban enums: a project that does not extend one of these configurations must set `erasableSyntaxOnly: true` in its own `tsconfig.json`.
 
-Already using the Prettier and ESLint packages? See [Migrate to Oxc](../guides/migrate-to-oxc/).
+Still on the deprecated Prettier and ESLint packages? See [Migrate to Oxc](../guides/migrate-to-oxc/).
 
 ## Configuration Hierarchy
 
@@ -141,13 +139,6 @@ jmlweb-tooling packages follow a **base → variant** pattern, allowing you to s
 @jmlweb/oxfmt-config-base (formatting, import sorting, optional Tailwind CSS class sorting)
 ```
 
-The Prettier configurations are maintained for existing projects:
-
-```
-@jmlweb/prettier-config-base (base formatting rules)
-  └── @jmlweb/prettier-config-tailwind (adds Tailwind CSS class sorting)
-```
-
 ### Linter Configurations
 
 ```
@@ -156,15 +147,7 @@ The Prettier configurations are maintained for existing projects:
   └── @jmlweb/oxlint-config-node (adds Node.js rules)
 ```
 
-The ESLint configurations are maintained for existing projects, and `eslint-config-astro` remains the way to lint `.astro` files:
-
-```
-@jmlweb/eslint-config-base-js (JavaScript linting)
-  └── @jmlweb/eslint-config-base (adds TypeScript support)
-      ├── @jmlweb/eslint-config-react (adds React and JSX rules)
-      ├── @jmlweb/eslint-config-node (adds Node.js specific rules)
-      └── @jmlweb/eslint-config-astro (adds Astro framework rules)
-```
+The ESLint and Prettier packages are deprecated. Oxlint lints only the `<script>` blocks of `.astro` files.
 
 ### TypeScript Configurations
 
@@ -182,15 +165,12 @@ The ESLint configurations are maintained for existing projects, and `eslint-conf
 
 ```
 @jmlweb/vitest-config (Vitest with TypeScript and coverage)
-@jmlweb/jest-config (Jest with TypeScript support)
 ```
 
 ### Build Tool Configurations
 
 ```
 @jmlweb/tsdown-config-base (tsdown for building TypeScript packages)
-@jmlweb/vite-config (Vite for frontend projects)
-@jmlweb/tsup-config-base (deprecated, use tsdown-config-base)
 ```
 
 ## Common Patterns
@@ -250,9 +230,6 @@ For a React application with TypeScript:
 pnpm add -D @jmlweb/oxfmt-config-base oxfmt
 pnpm add -D @jmlweb/oxlint-config-react oxlint oxlint-tsgolint @eslint-react/eslint-plugin
 pnpm add -D @jmlweb/tsconfig-react typescript
-
-# For Vite-based projects
-pnpm add -D @jmlweb/vite-config vite
 ```
 
 **oxlint.config.ts**:
@@ -279,14 +256,6 @@ export default defineConfig({
   },
   "include": ["src"]
 }
-```
-
-**vite.config.ts** (if using Vite):
-
-```typescript
-import { createReactViteConfig } from '@jmlweb/vite-config';
-
-export default createReactViteConfig();
 ```
 
 For Tailwind CSS, enable class sorting in `oxfmt.config.ts` with `sortTailwindcss: { stylesheet: './src/index.css' }`.
