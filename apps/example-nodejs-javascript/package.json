@@ -19,7 +19,7 @@
     "@jmlweb/oxfmt-config-base": "workspace:*",
     "@jmlweb/oxlint-config-node": "workspace:*",
     "eslint-plugin-n": "^18.6.0",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0"
   },
   "prettier": "@jmlweb/prettier-config-base",
