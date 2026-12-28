@@ -65,8 +65,8 @@ Base [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for Jav
 
 - Oxlint `correctness` category and ESLint `recommended` equivalents for all files
 - typescript-eslint `recommended`, `strict(-type-checked)` and `stylistic(-type-checked)` rules for TypeScript files; type-aware rules run when the consumer sets `options.typeAware`
-- Same conventions: no `any`, `type` over `interface`, inline type imports, no enums, named exports only, no parameter mutation
-- Bundles a JS plugin (`@jmlweb/oxlint-config-base/plugin`) with `jmlweb/no-enum`, since Oxlint has no `no-restricted-syntax`
+- Same conventions: no `any`, `type` over `interface`, inline type imports, named exports only, no parameter mutation
+- No enum ban and no JS plugins: `erasableSyntaxOnly` in `@jmlweb/tsconfig-base` rejects enums at compile time
 
 Not ported: `@typescript-eslint/naming-convention` (needs typescript-eslint's parser) and import sorting (handled by `@jmlweb/oxfmt-config-base`'s Perfectionist-style `sortImports`, or `eslint-plugin-simple-import-sort` as an Oxlint JS plugin). Recommended linter for new projects; Astro projects keep `@jmlweb/eslint-config-astro`, since Oxlint cannot lint `.astro` templates.
 
@@ -120,6 +120,7 @@ Base TypeScript configuration with strict type checking and modern defaults:
 - `target: ES2022` - Modern JavaScript target
 - `module: NodeNext` - Node.js ESM module resolution
 - `verbatimModuleSyntax: true` - Enforce explicit type-only imports
+- `erasableSyntaxOnly: true` - No enums, namespaces or parameter properties
 - `skipLibCheck: true` - Skip type checking of declaration files
 - `noUncheckedIndexedAccess: true` - Require undefined checks for indexed access
 

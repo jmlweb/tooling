@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 6 |
+| Pending | 8 |
 | Active | 0 |
 | Blocked | 0 |
 | Complete | 19 |
@@ -23,6 +23,8 @@ _No active tasks._
 | TSK-023 | Fix: createTsupCliConfig emits a CLI that is a syntax error when the source already has a shebang | P3 |  | 2026-12-25 |
 | TSK-024 | Fix: eslint-config-base-js and oxlint-config-base lint .cjs files as ES modules and reject require and module | P3 |  | 2026-12-25 |
 | TSK-025 | Fix: pnpm audit reports three high advisories in domutils and parse5 that Dependabot could not fix | P3 |  | 2026-12-25 |
+| TSK-026 | Fix: eslint-config-astro silently skips every script block in .astro files | P3 |  | 2026-12-27 |
+| TSK-027 | Fix: CI never runs the package unit tests | P3 |  | 2026-12-27 |
 
 ## Recently Completed
 

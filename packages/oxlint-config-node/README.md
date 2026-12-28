@@ -12,7 +12,7 @@
 - ⚡ **Native where possible**: Rules Oxlint implements itself use its faster `node/*` version
 - 📦 **Dependency checks**: Missing, extraneous and unpublished imports, resolved against `package.json`
 - 🌐 **Node.js globals**: `process`, `Buffer`, `__dirname` and the rest, for JS and TS files
-- 🔒 **Everything from the base config**: Strict TypeScript rules, no enums, named exports only
+- 🔒 **Everything from the base config**: Strict TypeScript rules, named exports only
 
 ## 📦 Installation
 

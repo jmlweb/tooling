@@ -12,6 +12,7 @@
     "declarationMap": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
     "rootDir": "${configDir}/src",
     "outDir": "${configDir}/dist"

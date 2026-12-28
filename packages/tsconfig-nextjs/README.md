@@ -116,7 +116,7 @@ npm run typecheck
 ## 📋 Requirements
 
 - **Node.js** >= 22.12.0
-- **TypeScript** >= 5.5.0 (required for `${configDir}` in `paths`)
+- **TypeScript** >= 5.8.0 (required for `erasableSyntaxOnly`)
 - **Next.js** >= 13.0.0
 
 ## 📦 Peer Dependencies

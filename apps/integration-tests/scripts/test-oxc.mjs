@@ -39,18 +39,18 @@ const TSCONFIG = {
 
 /**
  * Lint fixtures run with every config, so each case asserts the rules that
- * prove its layers work: native, type-aware and JS plugin rules
+ * prove its layers work: native, type-aware and, where present, JS plugin rules
  */
 const OXLINT_CASES = [
   {
     name: '@jmlweb/oxlint-config-base',
     peerDeps: {},
     files: {
-      'oxc-fixtures/base.ts': `enum Mode {
-  On,
+      'oxc-fixtures/base.ts': `interface Mode {
+  on: boolean;
 }
 
-const load = async (): Promise<Mode> => Mode.On;
+const load = async (): Promise<Mode> => ({ on: true });
 
 export default load;
 
@@ -58,8 +58,8 @@ load();
 `,
     },
     expectedRules: [
-      // JS plugin bundled with the package
-      'jmlweb(no-enum)',
+      // Rule set by this config
+      'typescript(consistent-type-definitions)',
       // Native rule
       'import(no-default-export)',
       // Type-aware rule
