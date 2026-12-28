@@ -80,7 +80,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "tsdown": "~0.23.11",
+    "tsdown": "~0.23.12",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   }
