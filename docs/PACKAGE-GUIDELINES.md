@@ -169,10 +169,10 @@ export default createTsdownConfig({
   },
   // Same output contract as the other packages in this repo:
   // no sourcemaps, no syntax lowering and `exports.default` in CJS
-  dts: { sourcemap: false },
+  dts: { sourcemap: false, cjsDefault: false },
   sourcemap: false,
   target: false,
-  cjsDefault: false,
+  outputOptions: { exports: 'named' },
 });
 ```
 
@@ -180,9 +180,9 @@ export default createTsdownConfig({
 
 - `entry`, `format`, `clean`, `outDir`: Defaults from the helper (`src/index.ts`, `['cjs', 'esm']`, `true`, `dist`)
 - `deps.neverBundle`: Dependencies that should not be bundled (always include peer dependencies and workspace dependencies). Also list type-only devDependencies that the emitted declarations reference: tsdown bundles declarations with the same rules as JavaScript, so it would inline them
-- `dts: { sourcemap: false }` and `sourcemap: false`: No sourcemaps, even though `@jmlweb/tsconfig-internal` enables `declarationMap`
+- `dts.sourcemap: false` and `sourcemap: false`: No sourcemaps, even though `@jmlweb/tsconfig-internal` enables `declarationMap`
 - `target: false`: Emit the source syntax without lowering it
-- `cjsDefault: false`: A default export stays `exports.default` in the CommonJS build, matching the `.d.cts` declarations
+- `outputOptions: { exports: 'named' }` and `dts.cjsDefault: false`: A default export stays `exports.default` in the CommonJS build, matching the `.d.cts` declarations
 
 ### Build Scripts
 
