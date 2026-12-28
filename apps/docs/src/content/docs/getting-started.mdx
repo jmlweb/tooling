@@ -127,6 +127,8 @@ Create a `tsconfig.json` file:
 
 Your project is now configured with Oxfmt, Oxlint and TypeScript!
 
+The TypeScript configurations set `erasableSyntaxOnly`, which rejects enums, namespaces and constructor parameter properties. The linter does not ban enums: a project that does not extend one of these configurations must set `erasableSyntaxOnly: true` in its own `tsconfig.json`.
+
 Already using the Prettier and ESLint packages? See [Migrate to Oxc](../guides/migrate-to-oxc/).
 
 ## Configuration Hierarchy

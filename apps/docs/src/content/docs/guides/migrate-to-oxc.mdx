@@ -141,6 +141,7 @@ export default defineConfig({
 
 - **`@typescript-eslint/naming-convention`**: It needs typescript-eslint's parser, which Oxlint cannot run
 - **Import sorting rules**: Oxfmt sorts imports (see [Import Sorting](#import-sorting))
+- **The enum ban** (`no-restricted-syntax`): Oxlint has no native rule for it. The `@jmlweb/tsconfig-*` packages set `erasableSyntaxOnly`, so the compiler rejects enums. If your `tsconfig.json` does not extend one of them, set `erasableSyntaxOnly: true` yourself
 - **`eslint-config-prettier`**: Not needed, the Oxlint configs enable no formatting rules
 - **React Compiler `config` and `gating` checks**: They only validate compiler options
 

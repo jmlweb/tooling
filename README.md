@@ -56,13 +56,27 @@ tsconfig-base ──► tsconfig-node | tsconfig-astro | tsconfig-react ──�
 
 Standalone: `oxfmt-config-base`, `tsdown-config-base`, `tsup-config-base`, `vite-config`, `vitest-config`, `jest-config`, `commitlint-config`.
 
-## 🚀 Quick Start
+## 🚀 Set Up a Project
 
-### Oxfmt
+Every project gets the formatter, one linter config and one tsconfig. Pick the row for the project type and install its packages as dev dependencies.
+
+| Project            | Linter config                 | tsconfig                  | Extra peer packages                                          |
+| ------------------ | ----------------------------- | ------------------------- | ------------------------------------------------------------ |
+| TypeScript library | `@jmlweb/oxlint-config-base`  | `@jmlweb/tsconfig-base`   | none                                                         |
+| Node.js or CLI     | `@jmlweb/oxlint-config-node`  | `@jmlweb/tsconfig-node`   | `eslint-plugin-n`                                            |
+| React              | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-react`  | `@eslint-react/eslint-plugin`, `eslint-plugin-perfectionist` |
+| Next.js            | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-nextjs` | `@eslint-react/eslint-plugin`, `eslint-plugin-perfectionist` |
+| Astro              | `@jmlweb/eslint-config-astro` | `@jmlweb/tsconfig-astro`  | see the package README                                       |
+
+Example for a Node.js project:
 
 ```bash
-pnpm add -D @jmlweb/oxfmt-config-base oxfmt
+pnpm add -D @jmlweb/oxfmt-config-base oxfmt \
+  @jmlweb/oxlint-config-node oxlint oxlint-tsgolint eslint-plugin-n \
+  @jmlweb/tsconfig-node typescript
 ```
+
+Then create three files. Swap in the linter config and tsconfig from your row.
 
 ```typescript
 // oxfmt.config.ts
@@ -74,26 +88,44 @@ export default defineConfig({
 });
 ```
 
-### Oxlint
-
-```bash
-pnpm add -D @jmlweb/oxlint-config-base oxlint oxlint-tsgolint
-```
-
 ```typescript
 // oxlint.config.ts
-import baseConfig from '@jmlweb/oxlint-config-base';
+import nodeConfig from '@jmlweb/oxlint-config-node';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  extends: [baseConfig],
+  extends: [nodeConfig],
   options: {
     typeAware: true, // must live in your root config; not inherited via extends
   },
 });
 ```
 
-Other packages: see each package README or the [docs site](https://jmlweb.github.io/tooling/).
+```json
+{
+  "extends": "@jmlweb/tsconfig-node",
+  "compilerOptions": { "outDir": "dist" },
+  "include": ["src"]
+}
+```
+
+Add one script that runs every check:
+
+```json
+{
+  "scripts": {
+    "check": "tsc --noEmit && oxlint && oxfmt --check"
+  }
+}
+```
+
+Things that fail silently if missed:
+
+- **`typeAware`**: without `options.typeAware` in your own config and `oxlint-tsgolint` installed, type-aware rules do not run.
+- **Enum ban**: it lives in the tsconfig packages (`erasableSyntaxOnly`, TypeScript 5.8 or later), not in the linter. A project that does not extend one of them must set `erasableSyntaxOnly: true` itself.
+- **Files outside `tsconfig.json`**: type-aware rules cannot check them. Add them to `ignorePatterns` or to `include`.
+
+Tests: add `@jmlweb/vitest-config` and `vitest`. Library builds: add `@jmlweb/tsdown-config-base` and `tsdown`. Details are in each package README.
 
 ## ⚙️ Requirements
 
