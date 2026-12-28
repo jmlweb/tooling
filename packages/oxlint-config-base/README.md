@@ -11,7 +11,7 @@
 - ⚡ **Fast**: Oxlint is written in Rust; type-aware rules run on the Go port of TypeScript
 - 🔒 **Strict TypeScript**: typescript-eslint `recommended`, `strict-type-checked` and `stylistic-type-checked` rules
 - 🟨 **JavaScript and TypeScript in one config**: ESLint `recommended` rules everywhere, TypeScript rules for `.ts`/`.tsx`/`.mts`/`.cts`
-- 🎯 **Same conventions**: `type` over `interface`, no enums, no `any`, named exports only, no parameter mutation
+- 🎯 **Same conventions**: `type` over `interface`, no `any`, named exports only, no parameter mutation
 
 ## 📦 Installation
 
@@ -44,10 +44,6 @@ export default defineConfig({
 ### Before
 
 ```typescript
-enum Status {
-  Active,
-}
-
 interface User {
   name: string;
 }
@@ -61,8 +57,6 @@ export default function rename(user: User, data: any) {
 ### Errors Reported
 
 ```text
-src/user.ts:1:1: error jmlweb(no-enum): Use const maps instead of enums
-src/user.ts:1:6: error eslint(no-unused-vars): Enum 'Status' is declared but never used.
 src/user.ts:5:1: error typescript(consistent-type-definitions): Use `type` instead of `interface`.
 src/user.ts:9:8: error import(no-default-export): Prefer named exports
 src/user.ts:9:50: error typescript(no-explicit-any): Unexpected `any`. Specify a different type.
@@ -75,8 +69,6 @@ src/user.ts:11:3: error typescript(no-floating-promises): Promises must be await
 ### After
 
 ```typescript
-const STATUS = { ACTIVE: 'active' } as const;
-
 type User = {
   name: string;
 };
@@ -105,21 +97,21 @@ export const rename = async (user: User, name: string): Promise<User> => {
 | `typescript/no-explicit-any`             | `error` | No `any`                              |
 | `typescript/consistent-type-imports`     | `error` | Inline `type` imports                 |
 | `typescript/consistent-type-definitions` | `error` | `type` over `interface`               |
-| `jmlweb/no-enum`                         | `error` | No enums (use const maps)             |
 | `import/no-default-export`               | `error` | Named exports only                    |
 | `eslint/no-param-reassign`               | `error` | No mutating parameters or their props |
 | `eslint/no-unused-vars`                  | `error` | Names prefixed with `_` are allowed   |
 
 `**/*.config.{ts,mts,cts}` files may use default exports, since tools require them.
 
-`jmlweb/no-enum` is a bundled JS plugin (`@jmlweb/oxlint-config-base/plugin`), because Oxlint has no `no-restricted-syntax`. Oxlint's JS plugin support is still in alpha.
+Enums are not banned here: Oxlint has no native rule for it. Set `erasableSyntaxOnly: true` in your `tsconfig.json` ([`@jmlweb/tsconfig-base`](../tsconfig-base) does), and the compiler rejects enums, namespaces and parameter properties.
 
 ### Differences from `@jmlweb/eslint-config-base`
 
 - **No `naming-convention`**: needs typescript-eslint's parser, which Oxlint cannot run
 - **No import sorting**: [`@jmlweb/oxfmt-config-base`](../oxfmt-config-base) sorts imports when formatting
 - **No Prettier conflict rules**: this config enables no formatting rules
-- **No `no-unsafe-enum-assignment`**: not available in Oxlint, and enums are banned anyway
+- **No enum ban**: `erasableSyntaxOnly` in `tsconfig.json` replaces it
+- **No `no-unsafe-enum-assignment`**: not available in Oxlint
 
 ## 🎯 When to Use
 
@@ -145,7 +137,7 @@ export default defineConfig({
   },
   ignorePatterns: ['generated/**'],
   rules: {
-    'jmlweb/no-enum': 'off',
+    'typescript/no-non-null-assertion': 'off',
   },
   overrides: [
     {

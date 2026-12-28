@@ -113,7 +113,7 @@ npm run typecheck
 ## 📋 Requirements
 
 - **Node.js** >= 22.12.0
-- **TypeScript** >= 5.0.0
+- **TypeScript** >= 5.8.0
 
 ## 📦 Peer Dependencies
 

@@ -85,6 +85,7 @@ npm install --save-dev @jmlweb/tsconfig-base typescript
 | `noFallthroughCasesInSwitch`         | `true`     | Report fallthrough cases in `switch`          |
 | `isolatedModules`                    | `true`     | Ensure transpiler compatibility               |
 | `verbatimModuleSyntax`               | `true`     | Enforce explicit type imports/exports         |
+| `erasableSyntaxOnly`                 | `true`     | No enums, namespaces or parameter properties  |
 | `resolveJsonModule`                  | `true`     | Allow importing JSON files                    |
 
 You must set `include`, `exclude` and (recommended) `outDir`/`rootDir` yourself.
@@ -93,6 +94,7 @@ You must set `include`, `exclude` and (recommended) `outDir`/`rootDir` yourself.
 
 - **"Relative import paths need explicit file extensions"**: `NodeNext` requires `.js` extensions in relative imports (`import { foo } from './bar.js'`), or switch to bundler resolution (see below).
 - **`module`/`moduleResolution` mismatch**: override both together.
+- **"This syntax is not allowed when 'erasableSyntaxOnly' is enabled"**: replace enums with `as const` objects, namespaces with modules and constructor parameter properties with explicit fields. Set `erasableSyntaxOnly: false` to opt out.
 - **`T | undefined` on `obj[key]`**: caused by `noUncheckedIndexedAccess`; use `?.` or an explicit check.
 
 ## 🎯 When to Use
@@ -147,11 +149,11 @@ npm run typecheck
 ## 📋 Requirements
 
 - **Node.js** >= 22.12.0
-- **TypeScript** >= 5.0.0
+- **TypeScript** >= 5.8.0 (required for `erasableSyntaxOnly`)
 
 ## 📦 Peer Dependencies
 
-None declared. Install `typescript` (>= 5.0.0) in your project.
+None declared. Install `typescript` (>= 5.8.0) in your project.
 
 ## 🔗 Related Packages
 

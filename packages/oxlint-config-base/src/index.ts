@@ -1,9 +1,5 @@
 import type { OxlintConfig } from 'oxlint';
 
-// Package specifier instead of a relative path: Oxlint rejects relative JS plugin
-// paths in configs loaded through `extends`
-const PLUGIN_SPECIFIER = '@jmlweb/oxlint-config-base/plugin';
-
 /** Oxlint equivalents of ESLint's `recommended` rules */
 const javascriptRules: NonNullable<OxlintConfig['rules']> = {
   'eslint/constructor-super': 'error',
@@ -222,7 +218,6 @@ const typeAwareRules: NonNullable<OxlintConfig['rules']> = {
  */
 const config: OxlintConfig = {
   plugins: ['typescript', 'import'],
-  jsPlugins: [PLUGIN_SPECIFIER],
   categories: {
     correctness: 'error',
   },
@@ -245,8 +240,6 @@ const config: OxlintConfig = {
         ],
         'typescript/consistent-type-definitions': ['error', 'type'],
         'typescript/no-require-imports': 'error',
-        // Prefer const maps over enums
-        'jmlweb/no-enum': 'error',
         // Encourage immutability
         'eslint/no-param-reassign': ['error', { props: true }],
         // Named exports only
