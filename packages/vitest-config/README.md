@@ -118,7 +118,7 @@ export default defineConfig({
 | `coverage.include`    | `src/**/*.{ts,tsx,js,jsx}`                                   |
 | `coverage.reporter`   | `['text']`                                                   |
 
-`reporters` is left unset on purpose. Vitest's default list uses its low-output reporter when it detects an AI coding agent and adds `github-actions` in CI; a configured list turns both off. For an HTML or `lcov` coverage report, set `coverage.reporter` in your own config.
+`reporters` is left unset on purpose. In recent Vitest versions the default list uses a low-output reporter when it detects an AI coding agent and adds `github-actions` in CI; a configured list turns both off. For an HTML or `lcov` coverage report, set `coverage.reporter` in your own config.
 
 Coverage excludes `*.d.ts`, `*.config.{ts,js}`, `dist`, `build`, `node_modules`, `coverage`, and test/spec files.
 

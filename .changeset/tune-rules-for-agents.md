@@ -1,6 +1,7 @@
 ---
 '@jmlweb/oxlint-config-base': minor
 '@jmlweb/oxlint-config-react': minor
+'@jmlweb/oxlint-config-node': minor
 '@jmlweb/tsconfig-base': minor
 ---
 
@@ -14,6 +15,8 @@ Tune the rules for code that agents write and people review.
 - `typescript/restrict-template-expressions` allows numbers.
 - `typescript/no-unnecessary-type-parameters` is removed.
 
+`@jmlweb/oxlint-config-react` and `@jmlweb/oxlint-config-node` extend the base config, so they report the same new errors and warnings.
+
 `@jmlweb/oxlint-config-react`: `perfectionist/sort-jsx-props` is removed, and with it the `eslint-plugin-perfectionist` peer dependency. JSX prop order is no longer enforced. Uninstall `eslint-plugin-perfectionist` if nothing else uses it, and remove any `perfectionist/*` entry from your own config.
 
-`@jmlweb/tsconfig-base`: `noPropertyAccessFromIndexSignature` is removed. With type-aware linting, `typescript/dot-notation` now reports bracket access on index signatures such as `process.env['HOME']`; `oxlint --fix` rewrites it.
+`@jmlweb/tsconfig-base`: `noPropertyAccessFromIndexSignature` is removed. With type-aware linting, in Oxlint or ESLint, the `dot-notation` rule now reports bracket access on index signatures such as `process.env['HOME']`; `--fix` rewrites it.

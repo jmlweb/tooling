@@ -122,7 +122,7 @@ Blank lines and comments do not count. Test files (`*.test.*`, `*.spec.*`, `test
 
 ### Template Literals
 
-`typescript/restrict-template-expressions` allows strings and numbers. Booleans, `null`, `undefined`, objects and `any` still need an explicit conversion.
+`typescript/restrict-template-expressions` allows strings and numbers. Booleans, `null`, `undefined`, `any` and objects still need an explicit conversion, except `Error`, `URL` and `URLSearchParams`, which the rule allows by default.
 
 ### Disable Comments
 
