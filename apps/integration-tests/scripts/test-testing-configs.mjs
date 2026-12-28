@@ -45,7 +45,9 @@ const writeTypeCheckConfig = (compilerOptions) =>
       {
         extends: '@jmlweb/tsconfig-base',
         compilerOptions: { noEmit: true, ...compilerOptions },
-        include: ['src'],
+        // Only the test files: earlier suites leave Node.js sources in `src`,
+        // which need `@types/node`
+        include: ['src/**/*.test.ts'],
       },
       null,
       2,

@@ -102,7 +102,7 @@ Fixed order; do not reorder.
 
 Allowed between the standard ones when a package needs them:
 
-- `## 🔄 Import Sorting`: ESLint packages, with before/after
+- `## 🔄 Import Sorting`: `oxfmt-config-base`, with before/after
 - Subsections under Configuration Details for complex packages
 
 ## Formatting

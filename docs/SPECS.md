@@ -35,7 +35,7 @@ Base [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) configuration with 
 - `sortPackageJson: false` - Prettier does not sort `package.json`; syncpack owns that order
 - `sortImports` with `eslint-plugin-perfectionist`'s default groups (Oxfmt already shares its other `sort-imports` defaults)
 
-Recommended formatter for new projects. Tailwind class sorting is a built-in Oxfmt option (`sortTailwindcss`), so no Tailwind variant package is needed. The Prettier packages stay maintained for existing projects and for setups that need Prettier plugins.
+Recommended formatter for new projects. Tailwind class sorting is a built-in Oxfmt option (`sortTailwindcss`), so no Tailwind variant package is needed. Oxfmt does not run Prettier plugins.
 
 ### `@jmlweb/oxlint-config-base`
 

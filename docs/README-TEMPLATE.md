@@ -148,7 +148,7 @@ This package requires the following peer dependencies:
 **Guidelines for External Tools:**
 
 - List tools that directly complement or integrate with this package
-- Include the official/primary tool (e.g., ESLint for eslint-config packages)
+- Include the official/primary tool (e.g., Oxlint for oxlint-config packages)
 - Add popular ecosystem tools that users commonly need
 - Keep descriptions brief (one line)
 - Link to official documentation
