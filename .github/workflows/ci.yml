@@ -81,6 +81,11 @@ jobs:
       - name: Check dependency versions
         run: pnpm syncpack:check
 
+      # Same command the publish workflow runs: an invalid changeset fails here
+      # instead of at release time. The edits it makes to this checkout are discarded
+      - name: Check changesets
+        run: pnpm exec changeset version
+
   # Single build job with Turborepo remote cache
   build:
     name: Build Packages

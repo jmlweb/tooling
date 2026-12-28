@@ -103,7 +103,7 @@ Main CI workflow that runs on every push and pull request:
 
 - **validate-format**: `pnpm format:check` (Oxfmt)
 - **validate-lint**: `pnpm lint:root` and `pnpm lint` (Oxlint)
-- **validate-deps**: `pnpm syncpack:check`
+- **validate-deps**: `pnpm syncpack:check`, then `pnpm exec changeset version` to reject changesets the release would fail on
 - **build**: Package builds with intelligent PR filtering
   - Uses `scripts/ci-build.mjs` for PR filtering logic
   - Validates packages with `pnpm validate:packages`
