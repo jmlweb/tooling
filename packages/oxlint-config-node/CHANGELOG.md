@@ -1,5 +1,12 @@
 # @jmlweb/oxlint-config-node
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [10550db]
+  - @jmlweb/oxlint-config-base@0.2.0
+
 ## 0.1.3
 
 ### Patch Changes

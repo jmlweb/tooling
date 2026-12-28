@@ -1,5 +1,12 @@
 # @jmlweb/oxlint-config-react
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [10550db]
+  - @jmlweb/oxlint-config-base@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
