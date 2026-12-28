@@ -93,7 +93,7 @@ The Oxlint packages port the ESLint ones rule by rule, including typescript-esli
 pnpm add -D @jmlweb/oxlint-config-base oxlint oxlint-tsgolint
 
 # React
-pnpm add -D @jmlweb/oxlint-config-react oxlint oxlint-tsgolint @eslint-react/eslint-plugin eslint-plugin-perfectionist
+pnpm add -D @jmlweb/oxlint-config-react oxlint oxlint-tsgolint @eslint-react/eslint-plugin
 
 # Node.js
 pnpm add -D @jmlweb/oxlint-config-node oxlint oxlint-tsgolint eslint-plugin-n
@@ -103,7 +103,7 @@ pnpm remove eslint @eslint/js typescript-eslint eslint-config-prettier eslint-pl
 
 Also remove the `@jmlweb/eslint-config-*` package and plugins the old config used. `eslint-plugin-n` stays for Node.js projects, since Oxlint runs it as a plugin.
 
-The ESLint plugins that Oxlint runs, `@eslint-react/eslint-plugin`, `eslint-plugin-perfectionist` and `eslint-plugin-n`, declare `eslint` as a peer dependency. Your package manager installs it, so `eslint` stays in the lockfile even though nothing runs it.
+The ESLint plugins that Oxlint runs, `@eslint-react/eslint-plugin` and `eslint-plugin-n`, declare `eslint` as a peer dependency. Your package manager installs it, so `eslint` stays in the lockfile even though nothing runs it.
 
 2. Replace `eslint.config.*` with an `oxlint.config.ts`:
 
@@ -141,6 +141,7 @@ export default defineConfig({
 
 - **`@typescript-eslint/naming-convention`**: It needs typescript-eslint's parser, which Oxlint cannot run
 - **Import sorting rules**: Oxfmt sorts imports (see [Import Sorting](#import-sorting))
+- **JSX prop sorting** (`perfectionist/sort-jsx-props`): Dropped. It was style only and needed a second JS plugin
 - **The enum ban** (`no-restricted-syntax`): Oxlint has no native rule for it. The `@jmlweb/tsconfig-*` packages set `erasableSyntaxOnly`, so the compiler rejects enums. If your `tsconfig.json` does not extend one of them, set `erasableSyntaxOnly: true` yourself
 - **`eslint-config-prettier`**: Not needed, the Oxlint configs enable no formatting rules
 - **React Compiler `config` and `gating` checks**: They only validate compiler options
@@ -187,7 +188,7 @@ Set `options: { typeAware: true }` in your own `oxlint.config.ts` and install `o
 
 ### Oxlint Crashes with `Cannot read properties of undefined (reading 'Intrinsic')`
 
-The React config's JS plugins, `@eslint-react/eslint-plugin` and `eslint-plugin-perfectionist`, depend on `@typescript-eslint/utils`, which supports TypeScript &lt; 6.1. TypeScript 7 has no classic JS API, so the plugins crash. Keep React projects on TypeScript 6.0 until typescript-eslint supports TypeScript 7. `tsc` and `oxlint-tsgolint` work with TypeScript 7.
+The React config's JS plugin, `@eslint-react/eslint-plugin`, depends on `@typescript-eslint/utils`, which supports TypeScript &lt; 6.1. TypeScript 7 has no classic JS API, so the plugins crash. Keep React projects on TypeScript 6.0 until typescript-eslint supports TypeScript 7. `tsc` and `oxlint-tsgolint` work with TypeScript 7.
 
 ### Oxlint Is Slow or Reports Problems in Dependencies
 

@@ -66,7 +66,7 @@ const javascriptRules: NonNullable<OxlintConfig['rules']> = {
   'eslint/valid-typeof': 'error',
 };
 
-/** Core rules the TypeScript compiler already enforces, as in typescript-eslint's `eslint-recommended` */
+/** Core rules as typescript-eslint's `eslint-recommended` sets them: off where the compiler already checks */
 const compilerCheckedRules: NonNullable<OxlintConfig['rules']> = {
   'eslint/constructor-super': 'off',
   'eslint/getter-return': 'off',
@@ -89,6 +89,11 @@ const compilerCheckedRules: NonNullable<OxlintConfig['rules']> = {
   'eslint/no-throw-literal': 'off',
   'eslint/prefer-promise-reject-errors': 'off',
   'eslint/require-await': 'off',
+  // The same preset turns these on for TypeScript files
+  'eslint/no-var': 'error',
+  'eslint/prefer-const': 'error',
+  'eslint/prefer-rest-params': 'error',
+  'eslint/prefer-spread': 'error',
 };
 
 /** Syntax-only rules from typescript-eslint's `recommended`, `strict` and `stylistic` presets */
@@ -162,7 +167,6 @@ const typeAwareRules: NonNullable<OxlintConfig['rules']> = {
   'typescript/no-unnecessary-type-arguments': 'error',
   'typescript/no-unnecessary-type-assertion': 'error',
   'typescript/no-unnecessary-type-conversion': 'error',
-  'typescript/no-unnecessary-type-parameters': 'error',
   'typescript/no-unsafe-argument': 'error',
   'typescript/no-unsafe-assignment': 'error',
   'typescript/no-unsafe-call': 'error',
@@ -194,13 +198,15 @@ const typeAwareRules: NonNullable<OxlintConfig['rules']> = {
       allowBoolean: false,
       allowNever: false,
       allowNullish: false,
-      allowNumber: false,
+      // Numbers in templates are safe; `String(n)` everywhere is noise
+      allowNumber: true,
       allowRegExp: false,
     },
   ],
   'typescript/return-await': ['error', 'error-handling-correctness-only'],
   'typescript/unbound-method': 'error',
   'typescript/use-unknown-in-catch-callback-variable': 'error',
+  'typescript/switch-exhaustiveness-check': 'error',
   'typescript/dot-notation': 'error',
   'typescript/non-nullable-type-assertion-style': 'error',
   'typescript/prefer-find': 'error',
@@ -209,6 +215,25 @@ const typeAwareRules: NonNullable<OxlintConfig['rules']> = {
   'typescript/prefer-optional-chain': 'error',
   'typescript/prefer-regexp-exec': 'error',
   'typescript/prefer-string-starts-ends-with': 'error',
+};
+
+/**
+ * Limits that keep code reviewable. The size limits are warnings: they show up
+ * in lint output without failing existing projects
+ */
+const maintainabilityRules: NonNullable<OxlintConfig['rules']> = {
+  'import/no-cycle': 'error',
+  'eslint/max-depth': ['error', { max: 4 }],
+  'eslint/max-lines': [
+    'warn',
+    { max: 500, skipBlankLines: true, skipComments: true },
+  ],
+  'eslint/max-lines-per-function': [
+    'warn',
+    { max: 150, skipBlankLines: true, skipComments: true },
+  ],
+  'eslint/complexity': ['warn', { max: 20 }],
+  'eslint/max-params': ['warn', { max: 5 }],
 };
 
 /**
@@ -221,7 +246,7 @@ const config: OxlintConfig = {
   categories: {
     correctness: 'error',
   },
-  rules: javascriptRules,
+  rules: { ...javascriptRules, ...maintainabilityRules },
   overrides: [
     {
       files: ['**/*.{ts,tsx,mts,cts}'],
@@ -244,6 +269,17 @@ const config: OxlintConfig = {
         'eslint/no-param-reassign': ['error', { props: true }],
         // Named exports only
         'import/no-default-export': 'error',
+      },
+    },
+    {
+      // Test files are long by nature: one `describe` holds many cases
+      files: [
+        '**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+        '**/{test,tests,__tests__}/**',
+      ],
+      rules: {
+        'eslint/max-lines': 'off',
+        'eslint/max-lines-per-function': 'off',
       },
     },
     {

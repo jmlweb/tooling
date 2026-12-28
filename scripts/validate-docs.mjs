@@ -190,23 +190,22 @@ function validatePackageReadmes() {
     const packageJsonPath = join(packagePath, 'package.json');
 
     // Only validate packages that have package.json
-    if (fileExists(packageJsonPath)) {
-      const packageJson = JSON.parse(readFile(packageJsonPath) || '{}');
-      // Skip validation for private packages (they may have simpler READMEs)
-      if (!packageJson.private) {
-        validatePackageReadme(packagePath, packageName);
-      } else {
-        // For private packages, only check that License section exists
-        const readmePath = join(packagePath, 'README.md');
-        if (fileExists(readmePath)) {
-          const content = readFile(readmePath);
-          if (content && !/## 📄 License|## License/i.test(content)) {
-            warnings.push(
-              `Private package missing License section: ${packageName}`,
-            );
-          }
-        }
-      }
+    if (!fileExists(packageJsonPath)) {
+      continue;
+    }
+
+    const packageJson = JSON.parse(readFile(packageJsonPath) || '{}');
+    // Skip validation for private packages (they may have simpler READMEs)
+    if (!packageJson.private) {
+      validatePackageReadme(packagePath, packageName);
+      continue;
+    }
+
+    // For private packages, only check that License section exists
+    const readmePath = join(packagePath, 'README.md');
+    const content = fileExists(readmePath) ? readFile(readmePath) : null;
+    if (content && !/## 📄 License|## License/i.test(content)) {
+      warnings.push(`Private package missing License section: ${packageName}`);
     }
   }
 }

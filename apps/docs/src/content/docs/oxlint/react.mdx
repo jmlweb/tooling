@@ -23,7 +23,7 @@ sidebar:
 ## 📦 Installation
 
 ```bash
-npm install --save-dev @jmlweb/oxlint-config-react oxlint oxlint-tsgolint @eslint-react/eslint-plugin eslint-plugin-perfectionist
+npm install --save-dev @jmlweb/oxlint-config-react oxlint oxlint-tsgolint @eslint-react/eslint-plugin
 ```
 
 &gt; `eslint-plugin-react-hooks` is not needed: Oxlint implements its rules natively.
@@ -73,9 +73,7 @@ src/Timer.tsx:5:30: error react(purity): Cannot call impure function during rend
 src/Timer.tsx:8:5: warning @eslint-react(web-api-no-leaked-timeout): A 'setTimeout' must be assigned to a variable for proper cleanup.
 src/Timer.tsx:8:22: error eslint(no-empty-function): Unexpected empty function
 src/Timer.tsx:10:33: error eslint(no-empty-function): Unexpected empty function
-src/Timer.tsx:10:37: error perfectionist(sort-jsx-props): Expected "type" (unknown) to come before "onClick" (callback).
 src/Timer.tsx:10:43: error react(jsx-curly-brace-presence): Curly braces are unnecessary here.
-src/Timer.tsx:10:53: error perfectionist(sort-jsx-props): Expected "disabled" (shorthand-prop) to come before "type" (unknown).
 ```
 
 ## 📋 Configuration Details
@@ -96,13 +94,26 @@ src/Timer.tsx:10:53: error perfectionist(sort-jsx-props): Expected "disabled" (s
 | `react/jsx-pascal-case`                    | `error` | PascalCase components                              |
 | `react/self-closing-comp`                  | `error` | Self-close elements without children               |
 | `react/jsx-curly-brace-presence`           | `error` | No braces around string props or children          |
-| `perfectionist/sort-jsx-props`             | `error` | Reserved, shorthand, other props, callbacks        |
 
 ### Differences from `@jmlweb/eslint-config-react`
 
 - **No `naming-convention`**: see [`@jmlweb/oxlint-config-base`](../../oxlint/base/)
 - **No import sorting**: [`@jmlweb/oxfmt-config-base`](../../oxfmt/base/) sorts imports
 - **No hooks `config` and `gating` rules**: they validate React Compiler options and have no Oxlint equivalent
+- **No JSX prop sorting**: prop order is not enforced
+
+### Routers That Throw Objects
+
+`typescript/only-throw-error` (from the base config) rejects `throw redirect()` and `throw notFound()`, which TanStack Router and React Router use. Turn the rule off for route files:
+
+```typescript
+overrides: [
+  {
+    files: ['src/routes/**/*.{ts,tsx}'],
+    rules: { 'typescript/only-throw-error': 'off' },
+  },
+],
+```
 
 `@eslint-react` runs as a JS plugin, which is still in alpha in Oxlint. Its rule list is derived from its own presets, so it follows new releases.
 
@@ -156,14 +167,13 @@ npm run lint:fix  # Fix auto-fixable problems
 - **Node.js** &gt;= 22.12.0
 - **Oxlint** &gt;= 1.87.0
 - **TypeScript project** with a `tsconfig.json` (for type-aware rules)
-- **TypeScript** &lt; 6.1: `@eslint-react/eslint-plugin` and `eslint-plugin-perfectionist` depend on `@typescript-eslint/utils`, which does not support TypeScript 7 yet. With TypeScript 7, Oxlint crashes in the JS plugins with `Cannot read properties of undefined (reading 'Intrinsic')`
+- **TypeScript** &lt; 6.1: `@eslint-react/eslint-plugin` depends on `@typescript-eslint/utils`, which does not support TypeScript 7 yet. With TypeScript 7, Oxlint crashes in the JS plugin with `Cannot read properties of undefined (reading 'Intrinsic')`
 
 ## 📦 Peer Dependencies
 
 - `oxlint` (&gt;=1.87.0)
 - `oxlint-tsgolint` (&gt;=7.0.0, optional): enables type-aware rules
 - `@eslint-react/eslint-plugin` (^5.0.0)
-- `eslint-plugin-perfectionist` (^5.0.0): provides `sort-jsx-props`
 
 `@jmlweb/oxlint-config-base` is a regular dependency; do not install it separately.
 

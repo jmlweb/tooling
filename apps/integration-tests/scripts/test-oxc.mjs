@@ -70,7 +70,6 @@ load();
     name: '@jmlweb/oxlint-config-react',
     peerDeps: {
       '@eslint-react/eslint-plugin': '^5.24.9',
-      'eslint-plugin-perfectionist': '^5.12.1',
       // typescript-eslint does not support TypeScript 7 yet
       typescript: '~6.0.3',
     },
@@ -85,7 +84,7 @@ export const Timer = ({ isActive }: { isActive: boolean }) => {
   useEffect(() => {
     setTimeout(() => undefined, 100);
   }, []);
-  return <button onClick={() => undefined} type="button" disabled />;
+  return <button onClick={() => undefined} type={'button'} disabled />;
 };
 `,
     },
@@ -95,8 +94,8 @@ export const Timer = ({ isActive }: { isActive: boolean }) => {
       'react(purity)',
       // @eslint-react JS plugin
       '@eslint-react(web-api-no-leaked-timeout)',
-      // eslint-plugin-perfectionist JS plugin
-      'perfectionist(sort-jsx-props)',
+      // Native JSX style rule
+      'react(jsx-curly-brace-presence)',
     ],
   },
   {
