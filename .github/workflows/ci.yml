@@ -81,6 +81,11 @@ jobs:
       - name: Check dependency versions
         run: pnpm syncpack:check
 
+      # changeset version formats the changelogs it writes with Oxfmt, which
+      # loads oxfmt.config.ts and so needs the built config
+      - name: Build oxfmt config (required for the changeset check)
+        run: pnpm build --filter='@jmlweb/oxfmt-config-base'
+
       # Same command the publish workflow runs: an invalid changeset fails here
       # instead of at release time. The edits it makes to this checkout are discarded
       - name: Check changesets

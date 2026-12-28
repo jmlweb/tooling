@@ -66,6 +66,7 @@ Base [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for Jav
 - Oxlint `correctness` category and ESLint `recommended` equivalents for all files
 - typescript-eslint `recommended`, `strict(-type-checked)` and `stylistic(-type-checked)` rules for TypeScript files; type-aware rules run when the consumer sets `options.typeAware`
 - Same conventions: no `any`, `type` over `interface`, inline type imports, named exports only, no parameter mutation
+- Review limits: `import/no-cycle`, `max-depth` 4 and `switch-exhaustiveness-check` as errors; `max-lines` 500, `max-lines-per-function` 150, `complexity` 20 and `max-params` 5 as warnings
 - No enum ban and no JS plugins: `erasableSyntaxOnly` in `@jmlweb/tsconfig-base` rejects enums at compile time
 
 Not ported: `@typescript-eslint/naming-convention` (needs typescript-eslint's parser) and import sorting (handled by `@jmlweb/oxfmt-config-base`'s Perfectionist-style `sortImports`, or `eslint-plugin-simple-import-sort` as an Oxlint JS plugin). Recommended linter for new projects; Astro projects keep `@jmlweb/eslint-config-astro`, since Oxlint cannot lint `.astro` templates.
@@ -76,7 +77,7 @@ Extends `@jmlweb/oxlint-config-base` for React, porting `@jmlweb/eslint-config-r
 
 - `eslint-plugin-react-hooks` `recommended` rules, React Compiler ones included, as Oxlint's native `react/*` rules for all files (no `eslint-plugin-react-hooks` needed)
 - `@eslint-react` `recommended-typescript` rules as an Oxlint JS plugin, derived from its presets, without its hooks ports
-- For JSX files: stricter `@eslint-react` rules, native `jsx-pascal-case`, `self-closing-comp` and `jsx-curly-brace-presence`, and `perfectionist/sort-jsx-props`
+- For JSX files: stricter `@eslint-react` rules, native `jsx-pascal-case`, `self-closing-comp` and `jsx-curly-brace-presence`
 
 Not ported: naming convention (as in the base package) and the hooks `config`/`gating` rules (React Compiler option checks).
 

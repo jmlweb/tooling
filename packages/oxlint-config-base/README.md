@@ -100,8 +100,40 @@ export const rename = async (user: User, name: string): Promise<User> => {
 | `import/no-default-export`               | `error` | Named exports only                    |
 | `eslint/no-param-reassign`               | `error` | No mutating parameters or their props |
 | `eslint/no-unused-vars`                  | `error` | Names prefixed with `_` are allowed   |
+| `eslint/no-var`, `eslint/prefer-const`   | `error` | `const` by default, never `var`       |
+| `typescript/switch-exhaustiveness-check` | `error` | Every union member has a `case`       |
+| `import/no-cycle`                        | `error` | No circular imports                   |
+| `eslint/max-depth`                       | `error` | At most 4 nested blocks               |
 
 `**/*.config.{ts,mts,cts}` files may use default exports, since tools require them.
+
+### Size Limits
+
+These are warnings: they appear in lint output and do not fail the run. Raise one to `error` in your own config once the project has no hits.
+
+| Rule                            | Limit                       |
+| ------------------------------- | --------------------------- |
+| `eslint/max-lines`              | 500 lines per file          |
+| `eslint/max-lines-per-function` | 150 lines per function      |
+| `eslint/complexity`             | Cyclomatic complexity of 20 |
+| `eslint/max-params`             | 5 parameters                |
+
+Blank lines and comments do not count. Test files (`*.test.*`, `*.spec.*`, `test/`, `tests/`, `__tests__/`) are exempt from the two line limits.
+
+### Template Literals
+
+`typescript/restrict-template-expressions` allows strings and numbers. Booleans, `null`, `undefined`, `any` and objects still need an explicit conversion, except `Error`, `URL` and `URLSearchParams`, which the rule allows by default.
+
+### Disable Comments
+
+Oxlint reads `options` only from your own config, so this package cannot turn on the check for stale disable comments. Add it next to `typeAware`:
+
+```typescript
+options: {
+  typeAware: true,
+  reportUnusedDisableDirectives: 'error',
+},
+```
 
 Enums are not banned here: Oxlint has no native rule for it. Set `erasableSyntaxOnly: true` in your `tsconfig.json` ([`@jmlweb/tsconfig-base`](../tsconfig-base) does), and the compiler rejects enums, namespaces and parameter properties.
 

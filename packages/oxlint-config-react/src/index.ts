@@ -54,7 +54,7 @@ const eslintReactRules = Object.fromEntries(
 const config: OxlintConfig = {
   extends: [baseConfig],
   plugins: ['typescript', 'import', 'react'],
-  jsPlugins: ['@eslint-react/eslint-plugin', 'eslint-plugin-perfectionist'],
+  jsPlugins: ['@eslint-react/eslint-plugin'],
   // Hooks and React Compiler rules apply to every file, since custom hooks
   // usually live in .ts files
   rules: {
@@ -77,23 +77,6 @@ const config: OxlintConfig = {
         'react/jsx-curly-brace-presence': [
           'error',
           { props: 'never', children: 'never' },
-        ],
-        // Reserved props first, then shorthand props, callbacks last
-        'perfectionist/sort-jsx-props': [
-          'error',
-          {
-            type: 'alphabetical',
-            ignoreCase: true,
-            groups: ['reserved', 'shorthand-prop', 'unknown', 'callback'],
-            customGroups: [
-              {
-                groupName: 'reserved',
-                elementNamePattern:
-                  '^(children|dangerouslySetInnerHTML|key|ref)$',
-              },
-              { groupName: 'callback', elementNamePattern: '^on[A-Z]' },
-            ],
-          },
         ],
       },
     },

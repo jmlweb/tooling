@@ -376,9 +376,6 @@ importers:
       '@vitest/ui':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
-      eslint-plugin-perfectionist:
-        specifier: ^5.14.0
-        version: 5.14.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
@@ -781,9 +778,6 @@ importers:
       '@jmlweb/tsdown-config-base':
         specifier: workspace:*
         version: link:../tsdown-config-base
-      eslint-plugin-perfectionist:
-        specifier: ^5.14.0
-        version: 5.14.0(eslint@10.17.0(jiti@2.6.1)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       oxlint:
         specifier: ^1.99.0
         version: 1.99.0(oxlint-tsgolint@7.1.2000)

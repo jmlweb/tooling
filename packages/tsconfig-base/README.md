@@ -66,27 +66,26 @@ npm install --save-dev @jmlweb/tsconfig-base typescript
 
 ## 📋 Configuration Details
 
-| Option                               | Value      | Description                                   |
-| ------------------------------------ | ---------- | --------------------------------------------- |
-| `strict`                             | `true`     | All strict type checking options              |
-| `target`                             | `ES2022`   | Modern JavaScript output                      |
-| `module`                             | `NodeNext` | Node.js ESM/CJS module system                 |
-| `moduleResolution`                   | `NodeNext` | Node.js module resolution                     |
-| `esModuleInterop`                    | `true`     | CommonJS/ESM interoperability                 |
-| `skipLibCheck`                       | `true`     | Skip type checking of declaration files       |
-| `forceConsistentCasingInFileNames`   | `true`     | Enforce consistent file name casing           |
-| `declaration`                        | `true`     | Generate `.d.ts` files                        |
-| `declarationMap`                     | `true`     | Generate maps for `.d.ts` files               |
-| `sourceMap`                          | `true`     | Generate source maps                          |
-| `noUncheckedIndexedAccess`           | `true`     | Add `undefined` to index signature access     |
-| `noImplicitOverride`                 | `true`     | Require the `override` keyword                |
-| `noPropertyAccessFromIndexSignature` | `true`     | Require bracket notation for index signatures |
-| `exactOptionalPropertyTypes`         | `true`     | Differentiate `undefined` from optional       |
-| `noFallthroughCasesInSwitch`         | `true`     | Report fallthrough cases in `switch`          |
-| `isolatedModules`                    | `true`     | Ensure transpiler compatibility               |
-| `verbatimModuleSyntax`               | `true`     | Enforce explicit type imports/exports         |
-| `erasableSyntaxOnly`                 | `true`     | No enums, namespaces or parameter properties  |
-| `resolveJsonModule`                  | `true`     | Allow importing JSON files                    |
+| Option                             | Value      | Description                                  |
+| ---------------------------------- | ---------- | -------------------------------------------- |
+| `strict`                           | `true`     | All strict type checking options             |
+| `target`                           | `ES2022`   | Modern JavaScript output                     |
+| `module`                           | `NodeNext` | Node.js ESM/CJS module system                |
+| `moduleResolution`                 | `NodeNext` | Node.js module resolution                    |
+| `esModuleInterop`                  | `true`     | CommonJS/ESM interoperability                |
+| `skipLibCheck`                     | `true`     | Skip type checking of declaration files      |
+| `forceConsistentCasingInFileNames` | `true`     | Enforce consistent file name casing          |
+| `declaration`                      | `true`     | Generate `.d.ts` files                       |
+| `declarationMap`                   | `true`     | Generate maps for `.d.ts` files              |
+| `sourceMap`                        | `true`     | Generate source maps                         |
+| `noUncheckedIndexedAccess`         | `true`     | Add `undefined` to index signature access    |
+| `noImplicitOverride`               | `true`     | Require the `override` keyword               |
+| `exactOptionalPropertyTypes`       | `true`     | Differentiate `undefined` from optional      |
+| `noFallthroughCasesInSwitch`       | `true`     | Report fallthrough cases in `switch`         |
+| `isolatedModules`                  | `true`     | Ensure transpiler compatibility              |
+| `verbatimModuleSyntax`             | `true`     | Enforce explicit type imports/exports        |
+| `erasableSyntaxOnly`               | `true`     | No enums, namespaces or parameter properties |
+| `resolveJsonModule`                | `true`     | Allow importing JSON files                   |
 
 You must set `include`, `exclude` and (recommended) `outDir`/`rootDir` yourself.
 

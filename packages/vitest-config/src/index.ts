@@ -10,8 +10,7 @@ import { defineConfig } from 'vitest/config';
  * - Standard coverage thresholds (80% for lines, functions, branches, statements)
  * - Node.js environment by default
  * - Globals enabled for cleaner test syntax
- * - Standard reporter configuration
- * - Optimized test execution settings
+ * - Vitest's default reporters, so its low-output reporter runs under AI coding agents
  *
  * Note: Type checking is not enabled here. Run `tsc --noEmit` separately: it checks
  * every file in the project's tsconfig. Vitest's `--typecheck` flag only checks
@@ -36,11 +35,9 @@ const config = defineConfig({
     // Use Node.js environment by default
     environment: 'node',
 
-    // Test timeout (5 seconds default, can be overridden)
-    testTimeout: 5000,
-
-    // Hook timeout (10 seconds for setup/teardown)
-    hookTimeout: 10000,
+    // No `reporters`: Vitest's default list picks its low-output reporter under
+    // an AI coding agent and adds `github-actions` in CI. Setting it here would
+    // turn both off
 
     // Coverage configuration
     coverage: {
@@ -70,8 +67,9 @@ const config = defineConfig({
         '**/*.spec.{ts,tsx,js,jsx}',
       ],
 
-      // Coverage reporters (HTML is valid here for coverage reports)
-      reporter: ['text', 'json', 'html'],
+      // Terminal summary only. Add 'html' or 'lcov' in your own config when a
+      // person or a coverage service reads the report
+      reporter: ['text'],
     },
 
     // Test file patterns
@@ -86,18 +84,9 @@ const config = defineConfig({
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
     ],
 
-    // Test reporter configuration (HTML is only for coverage, not test reporters)
-    // Use 'verbose' for detailed output, 'basic' for minimal, 'dot' for dots, 'json' for CI/CD
-    reporters: ['verbose'],
-
-    // Pool configuration for test execution
-    // threads: faster but may have issues with shared state
-    // forks: more isolated but slower
-    // Use threads by default for better performance
+    // threads is faster than Vitest's default (forks); switch to forks if tests
+    // share state through native modules
     pool: 'threads',
-
-    // Note: poolOptions.threads.minThreads and maxThreads were removed in Vitest 4
-    // Vitest now automatically manages thread pool based on available CPUs
   },
 });
 

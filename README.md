@@ -60,13 +60,13 @@ Standalone: `oxfmt-config-base`, `tsdown-config-base`, `tsup-config-base`, `vite
 
 Every project gets the formatter, one linter config and one tsconfig. Pick the row for the project type and install its packages as dev dependencies.
 
-| Project            | Linter config                 | tsconfig                  | Extra peer packages                                          |
-| ------------------ | ----------------------------- | ------------------------- | ------------------------------------------------------------ |
-| TypeScript library | `@jmlweb/oxlint-config-base`  | `@jmlweb/tsconfig-base`   | none                                                         |
-| Node.js or CLI     | `@jmlweb/oxlint-config-node`  | `@jmlweb/tsconfig-node`   | `eslint-plugin-n`                                            |
-| React              | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-react`  | `@eslint-react/eslint-plugin`, `eslint-plugin-perfectionist` |
-| Next.js            | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-nextjs` | `@eslint-react/eslint-plugin`, `eslint-plugin-perfectionist` |
-| Astro              | `@jmlweb/eslint-config-astro` | `@jmlweb/tsconfig-astro`  | see the package README                                       |
+| Project            | Linter config                 | tsconfig                  | Extra peer packages           |
+| ------------------ | ----------------------------- | ------------------------- | ----------------------------- |
+| TypeScript library | `@jmlweb/oxlint-config-base`  | `@jmlweb/tsconfig-base`   | none                          |
+| Node.js or CLI     | `@jmlweb/oxlint-config-node`  | `@jmlweb/tsconfig-node`   | `eslint-plugin-n`             |
+| React              | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-react`  | `@eslint-react/eslint-plugin` |
+| Next.js            | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-nextjs` | `@eslint-react/eslint-plugin` |
+| Astro              | `@jmlweb/eslint-config-astro` | `@jmlweb/tsconfig-astro`  | see the package README        |
 
 Example for a Node.js project:
 
@@ -96,7 +96,9 @@ import { defineConfig } from 'oxlint';
 export default defineConfig({
   extends: [nodeConfig],
   options: {
-    typeAware: true, // must live in your root config; not inherited via extends
+    // `options` must live in your root config; it is not inherited via extends
+    typeAware: true,
+    reportUnusedDisableDirectives: 'error',
   },
 });
 ```
