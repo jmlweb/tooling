@@ -1,12 +1,14 @@
 ---
 id: TSK-026
 title: Fix: eslint-config-astro silently skips every script block in .astro files
-status: pending
+status: complete
 priority: P3
 tags: []
 created: 2026-12-27
 source: report/RPT-026
 depends-on: []
+completed: 2026-12-28
+started: 2026-12-28
 ---
 
 # Fix: eslint-config-astro silently skips every script block in .astro files
@@ -33,3 +35,5 @@ depends-on: []
 ## Progress Log
 
 - [2026-12-27] Created
+- [2026-12-28] Closed without a fix: the package is deprecated on npm and removed from the repository (2026-12-29), so the acceptance criteria no longer apply
+- [2026-12-28] Completed

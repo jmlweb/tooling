@@ -1,8 +1,0 @@
-{
-  "extends": "@jmlweb/tsconfig-internal",
-  "compilerOptions": {
-    "noEmit": true,
-    "rootDir": "${configDir}/.."
-  },
-  "include": ["types"]
-}

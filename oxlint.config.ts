@@ -14,16 +14,10 @@ export default defineConfig({
     '.husky/**',
     // Each example app is linted by its own lint task and config
     'apps/example-*/**',
-    // Intentionally invalid inputs for the test app
-    'apps/test-app/fixtures/**/*.{ts,tsx,mts,cts}',
   ],
   overrides: [
     {
-      files: [
-        'scripts/**/*.mjs',
-        'apps/test-app/scripts/**/*.mjs',
-        'apps/integration-tests/scripts/**/*.mjs',
-      ],
+      files: ['scripts/**/*.mjs', 'apps/integration-tests/scripts/**/*.mjs'],
       rules: {
         'eslint/no-unused-vars': 'off',
       },

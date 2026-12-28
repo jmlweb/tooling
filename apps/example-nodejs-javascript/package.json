@@ -22,7 +22,6 @@
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0"
   },
-  "prettier": "@jmlweb/prettier-config-base",
   "engines": {
     "node": ">=22.12.0"
   }

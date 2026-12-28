@@ -48,7 +48,7 @@ Changelogs are automatically generated and managed using [Changesets](https://gi
 
 ### Automatic Changelog Generation
 
-- **Location**: `CHANGELOG.md` files are created in each package directory (e.g., `packages/prettier-config-base/CHANGELOG.md`)
+- **Location**: `CHANGELOG.md` files are created in each package directory (e.g., `packages/oxfmt-config-base/CHANGELOG.md`)
 - **Generation**: Changelogs are automatically generated when running `pnpm changeset version` (done automatically by CI)
 - **Format**: Uses Changesets' standard changelog format with version headers and grouped changes
 - **Publishing**: CHANGELOG.md files are included in published packages (automatically included by npm)
@@ -78,7 +78,7 @@ Example changeset for a breaking change:
 
 ```markdown
 ---
-'@jmlweb/eslint-config-base': major
+'@jmlweb/oxlint-config-base': major
 ---
 
 Changed TypeScript strictness rules. Some previously allowed code patterns are now flagged as errors.
@@ -134,8 +134,8 @@ Follow Conventional Commits format:
 Examples:
 
 ```text
-feat(eslint-config-base): add strict type checking rules
-fix(prettier-config-tailwind): resolve plugin loading issue
+feat(oxlint-config-base): add strict type checking rules
+fix(oxfmt-config-base): correct the import sorting groups
 docs: update README with package table
 ```
 

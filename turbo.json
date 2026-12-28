@@ -13,7 +13,6 @@
         "src/**",
         "scripts/**",
         "*.{js,mjs,cjs,ts,tsx,jsx}",
-        "eslint.config.*",
         "tsconfig.json",
         "package.json",
         "$TURBO_ROOT$/oxlint.config.ts",
@@ -44,7 +43,6 @@
         "*.test.*",
         "*.spec.*",
         "vitest.config.*",
-        "jest.config.*",
         "package.json"
       ]
     },

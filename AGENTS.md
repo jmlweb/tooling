@@ -8,7 +8,7 @@ Turborepo monorepo of publishable `@jmlweb/*` config packages (formatting, linti
 
 ```text
 packages/   publishable packages (one npm package each)
-apps/       docs site, example apps, test-app, integration-tests
+apps/       docs site, example apps, integration-tests
 docs/       technical docs, index at docs/README.md
 scripts/    validation and release helpers
 ```
@@ -41,7 +41,7 @@ Over the cap: move detail to `docs/`, leave a one-line pointer.
 
 - Format: Oxfmt via `@jmlweb/oxfmt-config-base` (`oxfmt.config.ts`)
 - Lint: Oxlint, type-aware, via `@jmlweb/oxlint-config-{base,react,node}` (`oxlint.config.ts`)
-- Prettier and ESLint packages: maintained for existing projects; Astro keeps `@jmlweb/eslint-config-astro`
+- Deprecated on npm and removed from this repo: the ESLint, Prettier, Jest, Vite, tsup and commitlint packages. Do not recreate them
 - Build: tsdown via `@jmlweb/tsdown-config-base`; TypeScript extends `@jmlweb/tsconfig-internal`
 - Migration: [`apps/docs/src/content/docs/guides/migrate-to-oxc.mdx`](apps/docs/src/content/docs/guides/migrate-to-oxc.mdx)
 

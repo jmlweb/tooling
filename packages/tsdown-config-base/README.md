@@ -5,7 +5,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.18.0-339933.svg)](https://nodejs.org/)
 [![tsdown](https://img.shields.io/badge/tsdown-0.23.x-ff7e17.svg)](https://tsdown.dev/)
 
-> Base [tsdown](https://tsdown.dev/) configuration for jmlweb projects. The successor to [`@jmlweb/tsup-config-base`](../tsup-config-base) (deprecated), with the same helper API. Recommended build config.
+> Base [tsdown](https://tsdown.dev/) configuration for jmlweb projects. The successor to [`@jmlweb/tsup-config-base`](https://www.npmjs.com/package/@jmlweb/tsup-config-base) (deprecated), with the same helper API. Recommended build config.
 
 ## ✨ Features
 
@@ -42,7 +42,7 @@ import { createTsdownConfig } from '@jmlweb/tsdown-config-base';
 
 export default createTsdownConfig({
   deps: {
-    neverBundle: ['@jmlweb/eslint-config-base-js', '@eslint/js', 'eslint'],
+    neverBundle: ['react', 'react-dom'],
   },
 });
 ```
@@ -175,7 +175,7 @@ Force one with `dts: { generator: 'oxc' }` (or `'tsc'` / `'tsgo'`).
 - ✅ Declaration generation ready for TypeScript 7
 - ✅ CLI packages with shebang injection
 
-**Staying on tsup?** [`@jmlweb/tsup-config-base`](../tsup-config-base) still works but is deprecated and unmaintained.
+**Staying on tsup?** [`@jmlweb/tsup-config-base`](https://www.npmjs.com/package/@jmlweb/tsup-config-base) still works but is deprecated and unmaintained.
 
 ## 🔧 Extending the Configuration
 
@@ -227,7 +227,7 @@ tsdown is pre-1.0 and ships breaking changes in minor releases, so the range all
 
 ## 🔗 Related Packages
 
-- [`@jmlweb/tsup-config-base`](../tsup-config-base) - Deprecated tsup equivalent
+- [`@jmlweb/tsup-config-base`](https://www.npmjs.com/package/@jmlweb/tsup-config-base) - Deprecated tsup equivalent
 - [`@jmlweb/tsconfig-base`](../tsconfig-base) - TypeScript configuration
 - [`@jmlweb/oxlint-config-base`](../oxlint-config-base) - Oxlint config for TypeScript projects
 - [`@jmlweb/vitest-config`](../vitest-config) - Vitest configuration

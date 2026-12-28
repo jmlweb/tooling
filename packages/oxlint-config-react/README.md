@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](https://nodejs.org/)
 
-> [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for React. Extends [`@jmlweb/oxlint-config-base`](../oxlint-config-base) and ports [`@jmlweb/eslint-config-react`](../eslint-config-react). Recommended linter for React projects.
+> [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for React. Extends [`@jmlweb/oxlint-config-base`](../oxlint-config-base) and ports [`@jmlweb/eslint-config-react`](https://www.npmjs.com/package/@jmlweb/eslint-config-react). Recommended linter for React projects.
 
 ## ✨ Features
 
@@ -115,7 +115,7 @@ overrides: [
 
 - ✅ Fast linting for React + TypeScript projects (recommended)
 - ✅ React Compiler checks without `eslint-plugin-react-hooks`
-- ✅ Migrating from `@jmlweb/eslint-config-react` (maintenance mode)
+- ✅ Migrating from `@jmlweb/eslint-config-react` (deprecated)
 
 **Without React**, use [`@jmlweb/oxlint-config-base`](../oxlint-config-base).
 
@@ -176,7 +176,7 @@ npm run lint:fix  # Fix auto-fixable problems
 - [`@jmlweb/oxlint-config-base`](../oxlint-config-base) - Base config this package extends
 - [`@jmlweb/oxfmt-config-base`](../oxfmt-config-base) - Oxfmt config, the formatter to pair with this linter
 - [`@jmlweb/tsconfig-react`](../tsconfig-react) - TypeScript config for React
-- [`@jmlweb/eslint-config-react`](../eslint-config-react) - ESLint equivalent (maintenance mode)
+- [`@jmlweb/eslint-config-react`](https://www.npmjs.com/package/@jmlweb/eslint-config-react) - ESLint equivalent (deprecated)
 
 ## 📄 License
 

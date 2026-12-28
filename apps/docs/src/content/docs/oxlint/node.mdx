@@ -10,7 +10,7 @@ sidebar:
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](https://nodejs.org/)
 
-&gt; [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for Node.js. Extends [`@jmlweb/oxlint-config-base`](../../oxlint/base/) and ports [`@jmlweb/eslint-config-node`](../../eslint/node/). Recommended linter for Node.js projects.
+&gt; [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for Node.js. Extends [`@jmlweb/oxlint-config-base`](../../oxlint/base/) and ports [`@jmlweb/eslint-config-node`](https://www.npmjs.com/package/@jmlweb/eslint-config-node). Recommended linter for Node.js projects.
 
 ## ✨ Features
 
@@ -103,7 +103,7 @@ src/config.ts:10:10: error typescript(no-unsafe-call): Unsafe call of a(n) `erro
 
 - ✅ Fast linting for Node.js libraries, CLIs and servers (recommended)
 - ✅ Checking that every import is declared in `package.json`
-- ✅ Migrating from `@jmlweb/eslint-config-node` (maintenance mode)
+- ✅ Migrating from `@jmlweb/eslint-config-node` (deprecated)
 
 **Browser or React**, use [`@jmlweb/oxlint-config-base`](../../oxlint/base/) or [`@jmlweb/oxlint-config-react`](../../oxlint/react/).
 
@@ -204,7 +204,7 @@ npm run lint:fix  # Fix auto-fixable problems
 - [`@jmlweb/oxlint-config-base`](../../oxlint/base/) - Base config this package extends
 - [`@jmlweb/oxfmt-config-base`](../../oxfmt/base/) - Oxfmt config, the formatter to pair with this linter
 - [`@jmlweb/tsconfig-node`](../../typescript/node/) - TypeScript config for Node.js
-- [`@jmlweb/eslint-config-node`](../../eslint/node/) - ESLint equivalent (maintenance mode)
+- [`@jmlweb/eslint-config-node`](https://www.npmjs.com/package/@jmlweb/eslint-config-node) - ESLint equivalent (deprecated)
 
 ## 📄 License
 

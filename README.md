@@ -4,7 +4,7 @@
 [![Turborepo](https://img.shields.io/badge/Built%20with-Turborepo-EF4444.svg)](https://turbo.build/repo)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](https://nodejs.org/)
 
-Shared `@jmlweb/*` configs for formatting, linting, TypeScript, build, test and commits.
+Shared `@jmlweb/*` configs for formatting, linting, TypeScript, build and test.
 
 - 📚 **Docs:** [jmlweb.github.io/tooling](https://jmlweb.github.io/tooling/)
 - 🤖 **For AI agents:** [`llms.txt`](https://jmlweb.github.io/tooling/llms.txt) · [`llms-full.txt`](https://jmlweb.github.io/tooling/llms-full.txt)
@@ -12,49 +12,47 @@ Shared `@jmlweb/*` configs for formatting, linting, TypeScript, build, test and 
 
 ## 📦 Packages
 
-✅ Recommended · 🛠️ Maintenance mode (existing projects) · ⚠️ Deprecated
-
-| Package                                                                   | Status | Description                             | Version                                                                      |
-| ------------------------------------------------------------------------- | ------ | --------------------------------------- | ---------------------------------------------------------------------------- |
-| **🎨 Formatting**                                                         |        |                                         |                                                                              |
-| [`@jmlweb/oxfmt-config-base`](./packages/oxfmt-config-base)               | ✅     | Oxfmt base config                       | ![npm](https://img.shields.io/npm/v/@jmlweb/oxfmt-config-base?label=)        |
-| [`@jmlweb/prettier-config-base`](./packages/prettier-config-base)         | 🛠️     | Prettier base config                    | ![npm](https://img.shields.io/npm/v/@jmlweb/prettier-config-base?label=)     |
-| [`@jmlweb/prettier-config-tailwind`](./packages/prettier-config-tailwind) | 🛠️     | Prettier + Tailwind CSS plugin          | ![npm](https://img.shields.io/npm/v/@jmlweb/prettier-config-tailwind?label=) |
-| **🔍 Linting**                                                            |        |                                         |                                                                              |
-| [`@jmlweb/oxlint-config-base`](./packages/oxlint-config-base)             | ✅     | Oxlint for JS/TS, type-aware            | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-base?label=)       |
-| [`@jmlweb/oxlint-config-react`](./packages/oxlint-config-react)           | ✅     | Oxlint for React                        | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-react?label=)      |
-| [`@jmlweb/oxlint-config-node`](./packages/oxlint-config-node)             | ✅     | Oxlint for Node.js                      | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-node?label=)       |
-| [`@jmlweb/eslint-config-base-js`](./packages/eslint-config-base-js)       | 🛠️     | ESLint for JavaScript                   | ![npm](https://img.shields.io/npm/v/@jmlweb/eslint-config-base-js?label=)    |
-| [`@jmlweb/eslint-config-base`](./packages/eslint-config-base)             | 🛠️     | ESLint for TypeScript (strict)          | ![npm](https://img.shields.io/npm/v/@jmlweb/eslint-config-base?label=)       |
-| [`@jmlweb/eslint-config-react`](./packages/eslint-config-react)           | 🛠️     | ESLint for React                        | ![npm](https://img.shields.io/npm/v/@jmlweb/eslint-config-react?label=)      |
-| [`@jmlweb/eslint-config-node`](./packages/eslint-config-node)             | 🛠️     | ESLint for Node.js                      | ![npm](https://img.shields.io/npm/v/@jmlweb/eslint-config-node?label=)       |
-| [`@jmlweb/eslint-config-astro`](./packages/eslint-config-astro)           | ✅     | ESLint for Astro (no Oxlint equivalent) | ![npm](https://img.shields.io/npm/v/@jmlweb/eslint-config-astro?label=)      |
-| **🟦 TypeScript**                                                         |        |                                         |                                                                              |
-| [`@jmlweb/tsconfig-base`](./packages/tsconfig-base)                       | ✅     | Strict base tsconfig                    | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-base?label=)            |
-| [`@jmlweb/tsconfig-node`](./packages/tsconfig-node)                       | ✅     | Node.js and CLI (no DOM)                | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-node?label=)            |
-| [`@jmlweb/tsconfig-react`](./packages/tsconfig-react)                     | ✅     | React libraries (JSX)                   | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-react?label=)           |
-| [`@jmlweb/tsconfig-nextjs`](./packages/tsconfig-nextjs)                   | ✅     | Next.js apps                            | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-nextjs?label=)          |
-| [`@jmlweb/tsconfig-astro`](./packages/tsconfig-astro)                     | ✅     | Astro projects                          | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-astro?label=)           |
-| **🏗️ Build**                                                              |        |                                         |                                                                              |
-| [`@jmlweb/tsdown-config-base`](./packages/tsdown-config-base)             | ✅     | tsdown base config                      | ![npm](https://img.shields.io/npm/v/@jmlweb/tsdown-config-base?label=)       |
-| [`@jmlweb/tsup-config-base`](./packages/tsup-config-base)                 | ⚠️     | Use `@jmlweb/tsdown-config-base`        | ![npm](https://img.shields.io/npm/v/@jmlweb/tsup-config-base?label=)         |
-| [`@jmlweb/vite-config`](./packages/vite-config)                           | ✅     | Vite base config, optional React        | ![npm](https://img.shields.io/npm/v/@jmlweb/vite-config?label=)              |
-| **🧪 Testing**                                                            |        |                                         |                                                                              |
-| [`@jmlweb/vitest-config`](./packages/vitest-config)                       | ✅     | Vitest with TypeScript and coverage     | ![npm](https://img.shields.io/npm/v/@jmlweb/vitest-config?label=)            |
-| [`@jmlweb/jest-config`](./packages/jest-config)                           | 🛠️     | Jest with TypeScript and coverage       | ![npm](https://img.shields.io/npm/v/@jmlweb/jest-config?label=)              |
-| **📝 Commits**                                                            |        |                                         |                                                                              |
-| [`@jmlweb/commitlint-config`](./packages/commitlint-config)               | ✅     | Conventional Commits                    | ![npm](https://img.shields.io/npm/v/@jmlweb/commitlint-config?label=)        |
+| Package                                                         | Status | Description                         | Version                                                                 |
+| --------------------------------------------------------------- | ------ | ----------------------------------- | ----------------------------------------------------------------------- |
+| **🎨 Formatting**                                               |        |                                     |                                                                         |
+| [`@jmlweb/oxfmt-config-base`](./packages/oxfmt-config-base)     | ✅     | Oxfmt base config                   | ![npm](https://img.shields.io/npm/v/@jmlweb/oxfmt-config-base?label=)   |
+| **🔍 Linting**                                                  |        |                                     |                                                                         |
+| [`@jmlweb/oxlint-config-base`](./packages/oxlint-config-base)   | ✅     | Oxlint for JS/TS, type-aware        | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-base?label=)  |
+| [`@jmlweb/oxlint-config-react`](./packages/oxlint-config-react) | ✅     | Oxlint for React                    | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-react?label=) |
+| [`@jmlweb/oxlint-config-node`](./packages/oxlint-config-node)   | ✅     | Oxlint for Node.js                  | ![npm](https://img.shields.io/npm/v/@jmlweb/oxlint-config-node?label=)  |
+| **🟦 TypeScript**                                               |        |                                     |                                                                         |
+| [`@jmlweb/tsconfig-base`](./packages/tsconfig-base)             | ✅     | Strict base tsconfig                | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-base?label=)       |
+| [`@jmlweb/tsconfig-node`](./packages/tsconfig-node)             | ✅     | Node.js and CLI (no DOM)            | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-node?label=)       |
+| [`@jmlweb/tsconfig-react`](./packages/tsconfig-react)           | ✅     | React libraries (JSX)               | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-react?label=)      |
+| [`@jmlweb/tsconfig-nextjs`](./packages/tsconfig-nextjs)         | ✅     | Next.js apps                        | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-nextjs?label=)     |
+| [`@jmlweb/tsconfig-astro`](./packages/tsconfig-astro)           | ✅     | Astro projects                      | ![npm](https://img.shields.io/npm/v/@jmlweb/tsconfig-astro?label=)      |
+| **🏗️ Build**                                                    |        |                                     |                                                                         |
+| [`@jmlweb/tsdown-config-base`](./packages/tsdown-config-base)   | ✅     | tsdown base config                  | ![npm](https://img.shields.io/npm/v/@jmlweb/tsdown-config-base?label=)  |
+| **🧪 Testing**                                                  |        |                                     |                                                                         |
+| [`@jmlweb/vitest-config`](./packages/vitest-config)             | ✅     | Vitest with TypeScript and coverage | ![npm](https://img.shields.io/npm/v/@jmlweb/vitest-config?label=)       |
 
 ## 🔗 Package Hierarchy
 
 ```text
 oxlint-config-base ──► oxlint-config-react | oxlint-config-node
-prettier-config-base ──► prettier-config-tailwind
-eslint-config-base-js ──► eslint-config-base ──► eslint-config-react | eslint-config-node | eslint-config-astro
 tsconfig-base ──► tsconfig-node | tsconfig-astro | tsconfig-react ──► tsconfig-nextjs
 ```
 
-Standalone: `oxfmt-config-base`, `tsdown-config-base`, `tsup-config-base`, `vite-config`, `vitest-config`, `jest-config`, `commitlint-config`.
+Standalone: `oxfmt-config-base`, `tsdown-config-base`, `vitest-config`.
+
+### Deprecated Packages
+
+These are deprecated on npm and no longer in this repository. Published versions keep working; they get no fixes.
+
+| Package                                           | Use instead                                                 |
+| ------------------------------------------------- | ----------------------------------------------------------- |
+| `@jmlweb/eslint-config-{base-js,base,react,node}` | `@jmlweb/oxlint-config-{base,react,node}`                   |
+| `@jmlweb/eslint-config-astro`                     | none: Oxlint lints only the script blocks of `.astro` files |
+| `@jmlweb/prettier-config-{base,tailwind}`         | `@jmlweb/oxfmt-config-base`                                 |
+| `@jmlweb/jest-config`                             | `@jmlweb/vitest-config`                                     |
+| `@jmlweb/tsup-config-base`                        | `@jmlweb/tsdown-config-base`                                |
+| `@jmlweb/vite-config`                             | Vite's own defaults                                         |
+| `@jmlweb/commitlint-config`                       | `@commitlint/config-conventional`                           |
 
 ## 🚀 Set Up a Project
 
@@ -66,7 +64,7 @@ Every project gets the formatter, one linter config and one tsconfig. Pick the r
 | Node.js or CLI     | `@jmlweb/oxlint-config-node`  | `@jmlweb/tsconfig-node`   | `eslint-plugin-n`             |
 | React              | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-react`  | `@eslint-react/eslint-plugin` |
 | Next.js            | `@jmlweb/oxlint-config-react` | `@jmlweb/tsconfig-nextjs` | `@eslint-react/eslint-plugin` |
-| Astro              | `@jmlweb/eslint-config-astro` | `@jmlweb/tsconfig-astro`  | see the package README        |
+| Astro              | `@jmlweb/oxlint-config-base`  | `@jmlweb/tsconfig-astro`  | none                          |
 
 Example for a Node.js project:
 

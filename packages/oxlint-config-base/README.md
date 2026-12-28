@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](https://nodejs.org/)
 
-> Base [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for JavaScript and TypeScript. Ports [`@jmlweb/eslint-config-base-js`](../eslint-config-base-js) and [`@jmlweb/eslint-config-base`](../eslint-config-base) to a linter that runs in milliseconds. Recommended linter.
+> Base [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) configuration for JavaScript and TypeScript. Ports [`@jmlweb/eslint-config-base-js`](https://www.npmjs.com/package/@jmlweb/eslint-config-base-js) and [`@jmlweb/eslint-config-base`](https://www.npmjs.com/package/@jmlweb/eslint-config-base) to a linter that runs in milliseconds. Recommended linter.
 
 ## ✨ Features
 
@@ -148,10 +148,10 @@ Enums are not banned here: Oxlint has no native rule for it. Set `erasableSyntax
 ## 🎯 When to Use
 
 - ✅ Fast linting for new JavaScript or TypeScript projects (recommended)
-- ✅ Migrating from `@jmlweb/eslint-config-base` or `@jmlweb/eslint-config-base-js` (maintenance mode)
+- ✅ Migrating from `@jmlweb/eslint-config-base` or `@jmlweb/eslint-config-base-js` (deprecated)
 - ✅ Type-aware rules without typescript-eslint's runtime cost
 
-**React**: use [`@jmlweb/oxlint-config-react`](../oxlint-config-react). **Node.js**: use [`@jmlweb/oxlint-config-node`](../oxlint-config-node). **Astro**: keep [`@jmlweb/eslint-config-astro`](../eslint-config-astro); Oxlint cannot lint `.astro` templates.
+**React**: use [`@jmlweb/oxlint-config-react`](../oxlint-config-react). **Node.js**: use [`@jmlweb/oxlint-config-node`](../oxlint-config-node). **Astro**: Oxlint lints only the `<script>` blocks of `.astro` files, not the templates. `@jmlweb/eslint-config-astro` is deprecated and has no replacement here.
 
 ## 🔧 Extending the Configuration
 
@@ -233,7 +233,7 @@ npm run lint:fix  # Fix auto-fixable problems
 - [`@jmlweb/oxlint-config-node`](../oxlint-config-node) - Extends this config for Node.js
 - [`@jmlweb/oxfmt-config-base`](../oxfmt-config-base) - Oxfmt config, the formatter to pair with this linter
 - [`@jmlweb/tsconfig-base`](../tsconfig-base) - TypeScript config for type-aware linting
-- [`@jmlweb/eslint-config-base`](../eslint-config-base) - ESLint equivalent (maintenance mode)
+- [`@jmlweb/eslint-config-base`](https://www.npmjs.com/package/@jmlweb/eslint-config-base) - ESLint equivalent (deprecated)
 - [Migrate to Oxc](https://jmlweb.github.io/tooling/guides/migrate-to-oxc/) - Move a project from the `@jmlweb` Prettier/ESLint packages
 - [Migrate from ESLint](https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html) - Official guide
 

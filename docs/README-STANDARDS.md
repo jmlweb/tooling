@@ -134,7 +134,7 @@ Update:
 4. Add a migration guide for breaking changes
 5. Keep examples in sync with the API
 
-Reference READMEs: `prettier-config-base` (simple), `eslint-config-base` (complex), `tsconfig-base` (TypeScript), `vitest-config` (testing).
+Reference READMEs: `oxfmt-config-base` (simple), `oxlint-config-base` (complex), `tsconfig-base` (TypeScript), `vitest-config` (testing).
 
 ## Checklist
 

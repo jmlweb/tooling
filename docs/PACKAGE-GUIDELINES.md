@@ -10,10 +10,9 @@ All packages follow the pattern: `@jmlweb/{tool}-config-{variant}`
 
 Examples:
 
-- `@jmlweb/prettier-config-base`
-- `@jmlweb/prettier-config-tailwind`
-- `@jmlweb/eslint-config-base` (TypeScript, default)
-- `@jmlweb/eslint-config-base-js` (JavaScript-only)
+- `@jmlweb/oxfmt-config-base`
+- `@jmlweb/oxlint-config-base`
+- `@jmlweb/oxlint-config-react`
 
 ## Versioning
 
@@ -220,7 +219,7 @@ Use `dependencies` for:
 ```json
 {
   "dependencies": {
-    "@jmlweb/eslint-config-base-js": "workspace:*"
+    "@jmlweb/oxlint-config-base": "workspace:*"
   }
 }
 ```
