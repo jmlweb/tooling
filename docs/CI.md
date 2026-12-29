@@ -125,7 +125,7 @@ All third-party actions are pinned to full commit SHAs with the version tag in a
 
 ### `.github/workflows/publish.yml`
 
-Publishing workflow. Runs after the `CI` workflow succeeds on `main`, or manually (`workflow_dispatch`, optional dry-run):
+Publishing workflow. Runs after the `CI` workflow succeeds on `main`, or manually (`workflow_dispatch`, optional [dry run](#dry-run)):
 
 - **gate**: Decide whether the run may release (see [Release gate](#release-gate))
 - **version**: Version packages using Changesets
@@ -147,6 +147,22 @@ If `main` moves after the gate passes, the run still uses the tested commit. Pus
 Manual runs (`workflow_dispatch`), including dry runs, bypass the gate: check that `CI` passed first.
 
 `apps/integration-tests/scripts/test-publish-workflow.mjs` tests the gate.
+
+#### Dry run
+
+A manual run with `dry-run` enabled goes through the same jobs, but leaves `main`, the tags and npm unchanged.
+
+It does:
+
+- Apply the pending changesets with `changeset version` and pass the result to the later jobs as the `version-patch` artifact
+- Build every package whose version is not on npm, with its bumped version, and run `pnpm publish --dry-run` on it
+
+It does not:
+
+- Commit or push the version commit, or create tags
+- Publish to npm, or check that trusted publishing (OIDC) works
+
+The changesets stay pending, so the next real run releases them. `apps/integration-tests/scripts/test-publish-dry-run.mjs` runs the workflow's scripts in both modes against a local repository, with npm stubbed.
 
 ### `.github/workflows/deploy-docs.yml`
 

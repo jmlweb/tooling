@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
-const workflowPath = fileURLToPath(
+export const workflowPath = fileURLToPath(
   new URL('../../../.github/workflows/publish.yml', import.meta.url),
 );
 
@@ -18,7 +18,7 @@ const log = {
   section: (msg) => console.log(chalk.bold.cyan(`\n${msg}\n`)),
 };
 
-const readJob = (workflow, jobName) => {
+export const readJob = (workflow, jobName) => {
   const [, job] = workflow.split(new RegExp(`^  ${jobName}:\\n`, 'm'));
   assert.ok(job, `publish.yml has no "${jobName}" job`);
   return job.split(/^ {2}\S/m)[0];
@@ -39,17 +39,18 @@ const readStepScript = (job, stepId) => {
   return script.replaceAll(/^ {10}/gm, '');
 };
 
-// GitHub resolves missing properties to null, so plain property access on the
-// absent workflow_run payload of a manual run must not throw
-const evaluateCondition = (condition, context) =>
-  Boolean(
-    runInNewContext(
-      condition.replaceAll(/(?<=[\w-])\.(?=[a-z])/g, '?.'),
-      context,
-    ),
+// GitHub resolves missing properties to null, so property access on the absent
+// workflow_run payload of a manual run must not throw. Names may have hyphens
+export const evaluateExpression = (expression, context) =>
+  runInNewContext(
+    expression.replaceAll(/(?<=[\w-])\.([a-z][\w-]*)/g, '?.["$1"]'),
+    context,
   );
 
-const git = (cwd, ...args) =>
+const evaluateCondition = (condition, context) =>
+  Boolean(evaluateExpression(condition, context));
+
+export const git = (cwd, ...args) =>
   execFileSync(
     'git',
     ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args],

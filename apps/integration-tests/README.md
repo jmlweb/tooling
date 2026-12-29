@@ -26,5 +26,6 @@ Runs in CI (see [`docs/CI.md`](../../docs/CI.md)).
 | `test-testing-configs.mjs`  | Vitest config                                                                        |
 | `test-build-tools.mjs`      | tsdown config (real build)                                                           |
 | `test-publish-workflow.mjs` | Release gate of `publish.yml`; needs no packed packages, so it also runs on its own  |
+| `test-publish-dry-run.mjs`  | Dry and real runs of `publish.yml` against a local repository; also runs on its own  |
 
 `run-tests.mjs` is the entry point; `utils.mjs` holds shared helpers.

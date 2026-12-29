@@ -4,10 +4,10 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 4 |
+| Pending | 3 |
 | Active | 0 |
 | Blocked | 0 |
-| Complete | 23 |
+| Complete | 24 |
 
 ## Active Tasks
 
@@ -17,7 +17,6 @@ _No active tasks._
 
 | ID | Title | Priority | Tags | Created |
 |----|-------|----------|------|---------|
-| TSK-021 | Fix: Publish workflow dry-run still pushes the version commit to main | P3 |  | 2026-12-23 |
 | TSK-022 | Fix: validate:code-blocks fails on clean docs and its fix mode mislabels and de-indents fences | P4 |  | 2026-12-23 |
 | TSK-024 | Fix: eslint-config-base-js and oxlint-config-base lint .cjs files as ES modules and reject require and module | P3 |  | 2026-12-25 |
 | TSK-025 | Fix: pnpm audit reports three high advisories in domutils and parse5 that Dependabot could not fix | P3 |  | 2026-12-25 |
@@ -26,6 +25,7 @@ _No active tasks._
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-021 | Fix: Publish workflow dry-run still pushes the version commit to main | 2026-12-29 |
 | TSK-019 | Fix: eslint-config-base forbids require() in .cjs files because the recommended preset is not scoped to TypeScript | 2026-12-28 |
 | TSK-023 | Fix: createTsupCliConfig emits a CLI that is a syntax error when the source already has a shebang | 2026-12-28 |
 | TSK-026 | Fix: eslint-config-astro silently skips every script block in .astro files | 2026-12-28 |
@@ -35,4 +35,3 @@ _No active tasks._
 | TSK-017 | Fix: Publish workflow can release a main commit that CI has not tested | 2026-12-23 |
 | TSK-016 | Fix: Oxlint React integration test crashes since TypeScript 7 became npm latest | 2026-12-21 |
 | TSK-015 | Fix: eslint-config-react naming-convention rejects non-exported arrow function components | 2026-12-11 |
-| TSK-014 | Fix: vitest-config enables globals but docs omit vitest/globals types, so the documented tsc --noEmit fails | 2026-12-07 |
