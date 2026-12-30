@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry-run:
-        description: 'Run in dry-run mode (no actual publish)'
+        description: 'Simulate the release (nothing is pushed or published)'
         required: false
         type: boolean
         default: false
@@ -89,6 +89,8 @@ jobs:
 
       - name: Version packages
         id: version
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -100,8 +102,12 @@ jobs:
               echo "Packages versioned"
               echo "versioned=true" >> $GITHUB_OUTPUT
               git add .
-              git commit -m "chore: version packages [skip ci]"
-              git push
+              if [ "$DRY_RUN" == "true" ]; then
+                git diff --cached --binary > "$RUNNER_TEMP/version.patch"
+              else
+                git commit -m "chore: version packages [skip ci]"
+                git push
+              fi
             else
               echo "No version changes"
               echo "versioned=false" >> $GITHUB_OUTPUT
@@ -110,6 +116,16 @@ jobs:
             echo "No changesets found, skipping versioning"
             echo "versioned=false" >> $GITHUB_OUTPUT
           fi
+
+      # A dry run pushes no version commit, so later jobs apply this patch to get
+      # the bumped versions
+      - name: Upload version patch (dry run)
+        if: inputs.dry-run == true && steps.version.outputs.versioned == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: version-patch
+          path: ${{ runner.temp }}/version.patch
+          retention-days: 1
 
       # Later jobs must check out the version commit pushed above. A plain
       # checkout in a workflow_run job gets GITHUB_SHA: the head of main when
@@ -135,6 +151,17 @@ jobs:
           ref: ${{ needs.version.outputs.sha }}
           # Need recent history to detect changes
           fetch-depth: 2
+
+      - name: Download version patch (dry run)
+        if: inputs.dry-run == true && needs.version.outputs.versioned == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: version-patch
+          path: ${{ runner.temp }}
+
+      - name: Apply version patch (dry run)
+        if: inputs.dry-run == true && needs.version.outputs.versioned == 'true'
+        run: git apply "$RUNNER_TEMP/version.patch"
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -200,6 +227,17 @@ jobs:
         with:
           ref: ${{ needs.version.outputs.sha }}
           fetch-depth: 1
+
+      - name: Download version patch (dry run)
+        if: inputs.dry-run == true && needs.version.outputs.versioned == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: version-patch
+          path: ${{ runner.temp }}
+
+      - name: Apply version patch (dry run)
+        if: inputs.dry-run == true && needs.version.outputs.versioned == 'true'
+        run: git apply "$RUNNER_TEMP/version.patch"
 
       - name: Setup environment
         uses: ./.github/actions/setup

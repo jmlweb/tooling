@@ -5,6 +5,7 @@ import { execSync } from 'node:child_process';
 
 import { testBuildToolConfigs } from './test-build-tools.mjs';
 import { testOxcConfigs } from './test-oxc.mjs';
+import { testPublishDryRun } from './test-publish-dry-run.mjs';
 import { testPublishWorkflow } from './test-publish-workflow.mjs';
 import { testTestingConfigs } from './test-testing-configs.mjs';
 import { testTSConfigs } from './test-tsconfig.mjs';
@@ -94,6 +95,13 @@ async function main() {
     } catch (error) {
       hasErrors = true;
       log.error(`Publish workflow tests failed: ${error.message}`);
+    }
+
+    try {
+      testPublishDryRun();
+    } catch (error) {
+      hasErrors = true;
+      log.error(`Publish dry-run tests failed: ${error.message}`);
     }
 
     // Step 5: Cleanup
