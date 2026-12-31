@@ -90,6 +90,8 @@ export const rename = async (user: User, name: string): Promise<User> => {
 - typescript-eslint `strict-type-checked` and `stylistic-type-checked` rules (with `options.typeAware`)
 - Core rules the TypeScript compiler already checks (such as `no-undef`) turned off
 
+**CommonJS files** (`**/*.cjs`): `require`, `module` and `exports` are defined. Node.js globals such as `__dirname` and `process` are not; set `env: { node: true }` in your own config or use [`@jmlweb/oxlint-config-node`](../oxlint-config-node). `.js` and `.mjs` files are linted as ES modules, so `no-undef` reports `require` and `module` there.
+
 ### Key Rules
 
 | Rule                                     | Level   | Description                           |
