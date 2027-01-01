@@ -4,7 +4,7 @@
 
 | Status   | Count |
 | -------- | ----- |
-| Pending | 4 |
+| Pending | 7 |
 | Active | 1 |
 | Blocked | 0 |
 | Complete | 24 |
@@ -21,6 +21,9 @@
 | TSK-025 | Fix: pnpm audit reports three high advisories in domutils and parse5 that Dependabot could not fix | P3 |  | 2026-12-25 |
 | TSK-028 | Fix: oxlint-config-base README turns a TypeScript rule off with top-level rules, which has no effect | P3 |  | 2026-12-29 |
 | TSK-029 | Fix: tsconfig-node, tsconfig-astro and tsconfig-nextjs accept TypeScript versions that reject erasableSyntaxOnly | P4 |  | 2026-12-29 |
+| TSK-030 | Fix: vitest-config silently skips .mts, .cts, .mjs and .cjs test files | P3 |  | 2026-12-31 |
+| TSK-031 | Fix: oxlint-config-react README lists sorted JSX props as a feature, but no rule enforces it | P4 |  | 2026-12-31 |
+| TSK-032 | Fix: tsconfig READMEs document peer ranges of ^2.0.0 while the packages require ^3 | P4 |  | 2026-12-31 |
 
 ## Recently Completed
 
