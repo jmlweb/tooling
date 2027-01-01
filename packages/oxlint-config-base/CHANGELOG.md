@@ -1,5 +1,11 @@
 # @jmlweb/oxlint-config-base
 
+## 0.3.1
+
+### Patch Changes
+
+- 1afe379: Lint `.cjs` files as CommonJS: `no-undef` no longer reports `require`, `module` and `exports` there. Node.js globals such as `__dirname` and `process` still need `env: { node: true }` in your own config.
+
 ## 0.3.0
 
 ### Minor Changes
