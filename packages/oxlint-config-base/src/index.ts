@@ -249,6 +249,14 @@ const config: OxlintConfig = {
   rules: { ...javascriptRules, ...maintainabilityRules },
   overrides: [
     {
+      // Defines `require`, `module` and `exports` for `no-undef`. Node.js
+      // globals such as `__dirname` and `process` stay the consumer's choice
+      files: ['**/*.cjs'],
+      env: {
+        commonjs: true,
+      },
+    },
+    {
       files: ['**/*.{ts,tsx,mts,cts}'],
       rules: {
         ...compilerCheckedRules,
